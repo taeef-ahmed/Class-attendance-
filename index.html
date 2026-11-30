@@ -8,7 +8,6 @@
 <link rel="icon" href="icon.svg">
 <title>Class Attendance — Taif Ahmed</title>
 <script>
-/* Instant Login / Session Memory Fast Load check */
 if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry')) {
   document.documentElement.classList.add('fast-loading-user');
 }
@@ -30,6 +29,9 @@ if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry'
   --p-bg:#dcfce7;--p-fg:#15803d;--p-dot:#16a34a;--p-border:#bbf7d0;
   --a-bg:#fee2e2;--a-fg:#b91c1c;--a-dot:#dc2626;--a-border:#fecaca;
   --h-bg:#e0f2fe;--h-fg:#0369a1;--h-dot:#0284c7;--h-border:#bae6fd;
+  --exam-bg:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);
+  --exam-border:#fcd34d;
+  --exam-accent:#b45309;
   --accent:#176b43;
   --shadow:0 8px 24px rgba(15,23,42,0.05);
 }
@@ -49,6 +51,9 @@ if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry'
   --p-bg:rgba(22,163,74,0.16);--p-fg:#4ade80;--p-dot:#22c55e;--p-border:rgba(74,222,128,0.45);
   --a-bg:rgba(220,38,38,0.16);--a-fg:#f87171;--a-dot:#ef4444;--a-border:rgba(248,113,113,0.45);
   --h-bg:rgba(2,132,199,0.16);--h-fg:#38bdf8;--h-dot:#0ea5e9;--h-border:rgba(56,189,248,0.45);
+  --exam-bg:linear-gradient(135deg,#1e1b2e 0%,#292018 100%);
+  --exam-border:rgba(251,191,36,0.35);
+  --exam-accent:#fbbf24;
   --accent:#fbbf24;
   --shadow:0 10px 28px rgba(0,0,0,0.35);
 }
@@ -59,7 +64,6 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 .hide{display:none!important}
 
-/* Prevent login flash if logged in */
 .fast-loading-user #login { display: none !important; }
 .fast-loading-user #app { display: block !important; }
 
@@ -76,6 +80,16 @@ button{cursor:pointer}
 .avatar-btn{display:flex;align-items:center;gap:6px;padding:4px 9px 4px 4px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:11.5px;font-weight:650}
 .avatar-btn img{width:26px;height:26px;border-radius:50%;object-fit:cover}
 
+/* Exam Routine Card */
+.exam-card{background:var(--exam-bg);border:1.5px solid var(--exam-border);border-radius:20px;padding:15px;margin-bottom:13px;box-shadow:var(--shadow)}
+.exam-badge{font-size:11px;font-weight:750;padding:4px 10px;border-radius:99px;background:var(--surface);color:var(--exam-accent);border:1px solid var(--exam-border);white-space:nowrap}
+.exam-next-box{background:var(--surface);border:1px solid var(--exam-border);border-radius:15px;padding:12px;margin:10px 0 8px}
+.exam-timer{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--exam-accent);background:var(--surface-2);padding:5px 11px;border-radius:99px;margin-top:6px;font-variant-numeric:tabular-nums}
+.exam-sub-list{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.exam-sub-row{font-size:12.5px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);line-height:1.4}
+.exam-sub-row strong{color:var(--accent);font-weight:750}
+.exam-upcoming-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-top:6px;font-size:12px}
+
 /* Routine Section */
 .routine-box{margin-top:8px}
 .routine-item{display:flex;align-items:center;gap:12px;padding:11px 12px;background:var(--surface-2);border-radius:14px;border:1px solid var(--border);margin-bottom:8px}
@@ -83,8 +97,6 @@ button{cursor:pointer}
 .routine-details{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .routine-name{font-size:13.5px;font-weight:750;color:var(--text)}
 .routine-info{font-size:11.5px;color:var(--muted);font-weight:550}
-
-/* Weekly Routine View in modal */
 .weekly-day-title{display:inline-block;font-size:11.5px;font-weight:750;background:var(--p-bg);color:var(--p-fg);padding:4px 9px;border-radius:99px;margin:12px 0 8px}
 
 /* Hero Summary Card */
@@ -223,15 +235,23 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 </header>
 
 <main id="app" class="hide">
-  <!-- Today's Routine Card -->
+  <!-- Economics 1st Incourse Exam 2026 Countdown & Auto-Expiring Schedule Card -->
+  <section class="exam-card hide" id="examCard">
+    <div class="card-head" style="margin-bottom:4px">
+      <b>📝 প্রথম ইনকোর্স পরীক্ষা-২০২৬</b>
+      <span class="exam-badge" id="examRemainingCount">বাকি ৩টি পরীক্ষা</span>
+    </div>
+    <p class="note" style="margin:0 0 8px">অর্থনীতি বিভাগ • ঢাকা কলেজ • সময়: দুপুর ১:০০ থেকে শুরু • কক্ষ নং-৩৯</p>
+    <div id="examDynamicBody"></div>
+  </section>
+
+  <!-- Today's Class Routine Card -->
   <section class="card" id="routineCard">
     <div class="card-head">
       <b id="routineTitle">আজকের রুটিন (বুধবার)</b>
       <button class="btn" id="fullRoutineBtn" style="padding:5px 11px;font-size:12px;font-weight:750">পূর্ণ রুটিন</button>
     </div>
-    <div class="routine-box" id="todayRoutineBox">
-      <!-- Generated Today's Classes -->
-    </div>
+    <div class="routine-box" id="todayRoutineBox"></div>
   </section>
 
   <!-- Hero Summary Card -->
@@ -342,9 +362,7 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 <div id="weeklyRoutineModal" class="modal-bg hide">
   <div class="modal">
     <div class="card-head"><b>সাপ্তাহিক ক্লাস রুটিন</b><button id="closeWeeklyRoutine" class="btn" style="padding:4px 10px">✕</button></div>
-    <div id="weeklyRoutineContainer">
-      <!-- Dynamic Weekly Classes -->
-    </div>
+    <div id="weeklyRoutineContainer"></div>
   </div>
 </div>
 
@@ -434,33 +452,149 @@ const key=(y,m)=>`${y}-${pad(m+1)}`;
 const mi=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
 const bnDigits=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 
-/* Class Routine Data Map with Full Name and Clean Room formats */
+/* Economics 1st Incourse Exam 2026 Schedule (Switches to next exam automatically after 2:30 PM on exam day) */
+const examSchedule = [
+  {
+    dateLabel: "০২-১২-২০২৬ • বুধবার",
+    startTime: "2026-12-02T13:00:00+06:00",
+    switchAfterTime: "2026-12-02T14:30:00+06:00",
+    papers: [
+      { code: "২১২২০১", title: "মৌলিক ব্যষ্টিক অর্থনীতি" },
+      { code: "২১২২০৫", title: "মৌলিক গণিত" }
+    ]
+  },
+  {
+    dateLabel: "০৬-১২-২০২৬ • রবিবার",
+    startTime: "2026-12-06T13:00:00+06:00",
+    switchAfterTime: "2026-12-06T14:30:00+06:00",
+    papers: [
+      { code: "২১১৫০১", title: "স্বাধীন বাংলাদেশের অভ্যুদয়ের ইতিহাস" },
+      { code: "২১২২০৭", title: "মৌলিক পরিসংখ্যান" }
+    ]
+  },
+  {
+    dateLabel: "০৯-১২-২০২৬ • বুধবার",
+    startTime: "2026-12-09T13:00:00+06:00",
+    switchAfterTime: "2026-12-09T14:30:00+06:00",
+    papers: [
+      { code: "২১২২০৩", title: "মৌলিক সামষ্টিক অর্থনীতি" },
+      { code: "২১২০০৯", title: "সমাজবিজ্ঞান পরিচিতি" }
+    ]
+  }
+];
+
+function formatCountdownDHMS(ms) {
+  if (ms <= 0) return "০ সেকেন্ড বাকি";
+  const totalSecs = Math.floor(ms / 1000);
+  const days = Math.floor(totalSecs / 86400);
+  const hrs = Math.floor((totalSecs % 86400) / 3600);
+  const mins = Math.floor((totalSecs % 3600) / 60);
+  const secs = totalSecs % 60;
+  let parts = [];
+  if (days > 0) parts.push(`${bnDigits(days)} দিন`);
+  if (hrs > 0 || days > 0) parts.push(`${bnDigits(hrs)} ঘণ্টা`);
+  parts.push(`${bnDigits(mins)} মিনিট`);
+  parts.push(`${bnDigits(secs)} সেকেন্ড`);
+  return parts.join(" ") + " বাকি";
+}
+
+function formatShortDHM(ms) {
+  if (ms <= 0) return "শুরু হয়েছে";
+  const totalMins = Math.floor(ms / 60000);
+  const days = Math.floor(totalMins / 1440);
+  const hrs = Math.floor((totalMins % 1440) / 60);
+  const mins = totalMins % 60;
+  let parts = [];
+  if (days > 0) parts.push(`${bnDigits(days)} দিন`);
+  if (hrs > 0 || days > 0) parts.push(`${bnDigits(hrs)} ঘণ্টা`);
+  parts.push(`${bnDigits(mins)} মিনিট`);
+  return parts.join(" ") + " বাকি";
+}
+
+function renderExamCountdown() {
+  const now = Date.now();
+  const activeExams = examSchedule.filter(ex => now < new Date(ex.switchAfterTime).getTime());
+  const card = $('examCard');
+  if (!card) return;
+  if (activeExams.length === 0) {
+    card.classList.add('hide');
+    return;
+  }
+  card.classList.remove('hide');
+  $('examRemainingCount').textContent = `বাকি ${bnDigits(activeExams.length)}টি পরীক্ষা`;
+
+  const nextEx = activeExams[0];
+  const startMs = new Date(nextEx.startTime).getTime();
+  const endMs = new Date(nextEx.switchAfterTime).getTime();
+  const isOngoing = now >= startMs && now < endMs;
+
+  const timerLabel = isOngoing
+    ? `🔴 পরীক্ষা চলমান (দুপুর ২:৩০ পর্যন্ত • ${formatCountdownDHMS(endMs - now)})`
+    : `⏳ ${formatCountdownDHMS(startMs - now)}`;
+
+  let html = `
+    <div class="exam-next-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <strong style="font-size:13.5px">${isOngoing ? 'আজকের পরীক্ষা' : 'পরবর্তী পরীক্ষা'}: ${nextEx.dateLabel}</strong>
+        <span style="font-size:11px;color:var(--muted);font-weight:650">সময়: দুপুর ১:০০</span>
+      </div>
+      <div class="exam-timer">${timerLabel}</div>
+      <div class="exam-sub-list">
+        ${nextEx.papers.map(p => `<div class="exam-sub-row"><strong>${p.code}</strong> — ${p.title}</div>`).join('')}
+      </div>
+    </div>
+  `;
+
+  if (activeExams.length > 1) {
+    html += `<div style="margin-top:8px"><span class="note" style="font-weight:700">পরবর্তী পরীক্ষাসমূহ:</span>`;
+    activeExams.slice(1).forEach(ex => {
+      const diffMs = new Date(ex.startTime).getTime() - now;
+      const shortLeft = formatShortDHM(diffMs);
+      const paperNames = ex.papers.map(p => `${p.code} (${p.title})`).join(' ও ');
+      html += `
+        <div class="exam-upcoming-item">
+          <div style="min-width:0;flex:1">
+            <div style="font-weight:750">${ex.dateLabel}</div>
+            <div style="color:var(--muted);font-size:11px;margin-top:2px">${paperNames}</div>
+          </div>
+          <span style="flex:none;font-size:11px;font-weight:700;color:var(--exam-accent);background:var(--surface-2);padding:4px 8px;border-radius:8px">${shortLeft}</span>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  $('examDynamicBody').innerHTML = html;
+}
+setInterval(renderExamCountdown, 1000);
+
+/* Class Routine Data Map */
 const routineData = {
-  0: [ // SUN
+  0: [
     { time: "১০:০০ - ১০:৪৫", name: "Microeconomics", info: "রুম: ৬০১ • Nazmun Nahar (NN)" },
     { time: "১০:৪৫ - ১১:৩০", name: "Statistics", info: "রুম: ৬০১ • Md. Sohel Sarker (SS)" }
   ],
-  1: [ // MON
+  1: [
     { time: "১০:০০ - ১০:৪৫", name: "Macroeconomics", info: "রুম: ৬০১ • Saifur Rahman (SR)" },
     { time: "১০:৪৫ - ১১:৩০", name: "Mathematics", info: "রুম: ৬০১ • Shamim Ahammed (SA)" },
     { time: "১১:৪০ - ১২:২০", name: "Statistics", info: "রুম: ৩৯ • Abul Kashem Mohammad Zahurul Haque (ZH)" }
   ],
-  2: [ // TUE
+  2: [
     { time: "১০:০০ - ১০:৪৫", name: "Mathematics", info: "রুম: ৬০১ • Pallabi Dey (PD)" },
     { time: "১০:৪৫ - ১১:৩০", name: "Statistics", info: "রুম: ৬০১ • Tania Shireen (TS)" }
   ],
-  3: [ // WED
+  3: [
     { time: "১০:০০ - ১০:৪৫", name: "Microeconomics", info: "রুম: ৬০১ • Abu Zafor (AZ)" },
     { time: "১০:৪৫ - ১১:৩০", name: "Macroeconomics", info: "রুম: ৬০১ • Abtabun Nahar (AN)" },
     { time: "১১:৪০ - ১২:২০", name: "Microeconomics", info: "রুম: ৩৯ • Dr. Razia Mahbuba Akhter (RMA)" }
   ],
-  4: [ // THU
+  4: [
     { time: "১০:০০ - ১০:৪৫", name: "Mathematics", info: "রুম: ৬০১ • Imrul Hasan (IH)" },
     { time: "১০:৪৫ - ১১:৩০", name: "Macroeconomics", info: "রুম: ৬০১ • Aklima Akther (AA)" },
     { time: "১১:৪০ - ১২:২০", name: "Microeconomics", info: "রুম: ৩৯ • Mst. Murshida Khatun (MMK)" }
   ],
-  5: [], // FRI - Closed
-  6: []  // SAT - Closed
+  5: [],
+  6: []
 };
 
 const dayNamesBN = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
@@ -588,7 +722,6 @@ function renderTodayQuick(){
   $('todayNoteBtn').onclick=()=>openNoteModal(`${key(y,m)}-${pad(d)}`,now.toLocaleDateString('bn-BD',{day:'numeric',month:'long'}));
 }
 
-/* Routine View Generator with Modern Redesigned Cards */
 function renderRoutine(){
   const todayDow = new Date().getDay();
   const classesToday = routineData[todayDow] || [];
@@ -603,7 +736,6 @@ function renderRoutine(){
     classesToday.forEach((cl, index) => {
       const row = document.createElement('div');
       row.className = 'routine-item';
-      
       const idxNum = bnDigits(index + 1);
       row.innerHTML = `
         <div class="routine-time">${cl.time}</div>
@@ -616,7 +748,6 @@ function renderRoutine(){
     });
   }
   
-  // Prepare full weekly modal container content
   const wBox = $('weeklyRoutineContainer');
   wBox.innerHTML = '';
   for (let dow = 0; dow <= 6; dow++) {
@@ -729,6 +860,7 @@ function render(){
   rangeRender();
   renderActivity();
   renderRoutine();
+  renderExamCountdown();
 }
 
 /* Note Modal */
@@ -877,7 +1009,6 @@ async function loadCloud(user){
   if(user.photoURL){$('avatar').src=user.photoURL;$('avatar').classList.remove('hide')}
   status('লোড হচ্ছে…');
   try {
-    /* Fast memory token storage for Instant Reload Session skip */
     localStorage.setItem('auth_uid_v4', user.uid);
     const snap=await getDoc(cloudRef);
     if(snap.exists()){
