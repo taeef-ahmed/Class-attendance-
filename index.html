@@ -628,10 +628,14 @@ function getEffectiveMonthData(y,m){
 
 function setDayValue(y,m,d,val){
   const k=key(y,m);
-  const current=records[k]||{};
-  if(val)current[d]=val;
-  else delete current[d];
-  records[k]=current;
+  const current={...(records[k]||{})};
+  if(val){
+    current[d]=val;
+  }else{
+    delete current[d];
+  }
+  if(Object.keys(current).length>0)records[k]=current;
+  else delete records[k];
   localStorage.setItem(K,JSON.stringify(records));
   lastLocalEditAt=Date.now();
   const labelDate=new Date(y,m,d).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});
@@ -970,7 +974,7 @@ $('downloadReportBtn').onclick=()=>{
   a.click();
 };
 
-/* Cloud Sync */
+/* Cloud Sync (Full Overwrite so deleted/cleared dates stay deleted in Firestore) */
 function queueCloudSave(){
   if(!currentUser||!cloudRef)return;
   status('সিঙ্ক হচ্ছে…');
@@ -988,14 +992,14 @@ function queueCloudSave(){
     };
     pendingCloudWrites++;
     try{
-      await setDoc(cloudRef,payload,{merge:true});
+      await setDoc(cloudRef,payload);
       status(navigator.onLine?'ক্লাউড সিঙ্ক চালু':'অফলাইনে সংরক্ষিত');
     }catch(e){
       status('সিঙ্ক অপেক্ষমাণ');
     }finally{
       pendingCloudWrites=Math.max(0,pendingCloudWrites-1);
     }
-  },500);
+  },400);
 }
 
 async function loadCloud(user){
@@ -1013,31 +1017,23 @@ async function loadCloud(user){
     const snap=await getDoc(cloudRef);
     if(snap.exists()){
       const cloud=snap.data();
-      const remote=cloud.records||{};
-      for(const [month,days] of Object.entries(records)){
-        remote[month]=remote[month]||{};
-        for(const [day,val] of Object.entries(days)){
-          if(!(day in remote[month]))remote[month][day]=val;
-        }
-      }
-      records=remote;
+      records=cloud.records||{};
       activities=Array.isArray(cloud.activities)?cloud.activities:[];
       if(cloud.meta){
         meta={
-          notes:{...meta.notes,...(cloud.meta.notes||{})},
+          notes:{...(cloud.meta.notes||{})},
           settings:{...meta.settings,...(cloud.meta.settings||{})}
         };
       }
       localStorage.setItem(K,JSON.stringify(records));
       localStorage.setItem(K_META,JSON.stringify(meta));
-      await setDoc(cloudRef,{records,activities,meta,updatedAt:Date.now()},{merge:true});
     }else{
       await setDoc(cloudRef,{records,activities,meta,updatedAt:Date.now(),displayName:user.displayName||'',email:user.email||''});
     }
     status(navigator.onLine?'ক্লাউড সিঙ্ক চালু':'অফলাইন মোড');
     unsubscribeCloud=onSnapshot(cloudRef,(live)=>{
       if(!live.exists())return;
-      if(live.metadata?.hasPendingWrites||pendingCloudWrites>0||Date.now()-lastLocalEditAt<1800)return;
+      if(live.metadata?.hasPendingWrites||pendingCloudWrites>0||Date.now()-lastLocalEditAt<2000)return;
       const data=live.data();
       records=data.records||{};
       activities=Array.isArray(data.activities)?data.activities:[];
