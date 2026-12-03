@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" id="metaTheme" content="#eef6fb">
+<meta name="theme-color" id="metaTheme" content="#e6f6f0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <title>Class Attendance — Taif Ahmed</title>
@@ -14,48 +14,51 @@ if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry'
 </script>
 <style>
 :root{
-  --bg:#f4f7fb;
-  --bg-top:radial-gradient(120% 240px at 85% 0%, #d1fae5 0%, #e0f2fe 45%, #f4f7fb 100%);
+  --bg:#f2f6fb;
   --surface:#ffffff;
-  --surface-2:#f1f5f9;
+  --surface-2:#f1f5fb;
   --border:#e2e8f0;
-  --navy:#172554;
+  --navy:#13214c;
+  --indigo:#4f46e5;
+  --indigo-soft:#eef2ff;
   --text:#0f172a;
   --muted:#64748b;
   --emerald:#16a34a;
-  --emerald-dark:#15803d;
-  --emerald-soft:#dcfce7;
-  --emerald-card:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);
+  --emerald-dark:#065f46;
+  --emerald-pill:#dcfce7;
+  --emerald-card:linear-gradient(180deg,#e4f8ed 0%,#d7f3e4 100%);
   --emerald-border:#16a34a;
-  --amber-soft:#ffedd5;
-  --amber-fg:#c2410c;
-  --hero-bg:linear-gradient(135deg,#172554 0%,#14532d 100%);
+  --amber-soft:#fde8ce;
+  --amber-fg:#b45309;
+  --hero-bg:linear-gradient(135deg,#13214c 0%,#0f5132 100%);
   --hero-text:#ffffff;
   --ring-track:rgba(255,255,255,0.18);
   --ring-fill:#34d399;
   --glass:rgba(255,255,255,0.12);
-  --glass-border:rgba(255,255,255,0.2);
+  --glass-border:rgba(255,255,255,0.22);
   --p-bg:#dcfce7;--p-fg:#15803d;--p-dot:#16a34a;--p-border:#bbf7d0;
   --a-bg:#fee2e2;--a-fg:#b91c1c;--a-dot:#dc2626;--a-border:#fecaca;
   --h-bg:#e0f2fe;--h-fg:#0369a1;--h-dot:#0284c7;--h-border:#bae6fd;
   --accent:#16a34a;
-  --shadow:0 10px 26px rgba(15,23,42,0.06);
+  --shadow:0 10px 26px rgba(19,33,76,0.06);
+  --wave-opacity:1;
 }
 [data-theme="dark"]{
   --bg:#090e17;
-  --bg-top:radial-gradient(120% 240px at 85% 0%, rgba(16,185,129,0.18) 0%, rgba(30,58,138,0.16) 45%, #090e17 100%);
   --surface:#121a29;
   --surface-2:#192336;
   --border:#25334d;
   --navy:#f8fafc;
+  --indigo:#818cf8;
+  --indigo-soft:rgba(99,102,241,0.18);
   --text:#f1f5f9;
   --muted:#94a3b8;
   --emerald:#22c55e;
-  --emerald-dark:#4ade80;
-  --emerald-soft:rgba(34,197,94,0.16);
-  --emerald-card:linear-gradient(135deg,#0f2922 0%,#132a35 100%);
+  --emerald-dark:#ecfdf5;
+  --emerald-pill:rgba(34,197,94,0.18);
+  --emerald-card:linear-gradient(180deg,#0f2922 0%,#122830 100%);
   --emerald-border:#22c55e;
-  --amber-soft:rgba(245,158,11,0.16);
+  --amber-soft:rgba(245,158,11,0.18);
   --amber-fg:#fbbf24;
   --hero-bg:linear-gradient(135deg,#131c31 0%,#102a27 100%);
   --hero-text:#f8fafc;
@@ -68,10 +71,11 @@ if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry'
   --h-bg:rgba(2,132,199,0.18);--h-fg:#38bdf8;--h-dot:#0ea5e9;--h-border:rgba(56,189,248,0.45);
   --accent:#34d399;
   --shadow:0 12px 30px rgba(0,0,0,0.4);
+  --wave-opacity:0.16;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);background-image:var(--bg-top);background-repeat:no-repeat;color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:background .25s,color .25s}
-body{padding:16px 13px 34px;max-width:560px;margin:auto}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:background .25s,color .25s}
+body{position:relative;padding:16px 13px 34px;max-width:560px;margin:auto;min-height:100vh}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hide{display:none!important}
@@ -79,70 +83,78 @@ button{cursor:pointer}
 .fast-loading-user #login { display: none !important; }
 .fast-loading-user #app { display: block !important; }
 
+/* Background Mint-Blue Top & Bottom Waves */
+.bg-wave-top{position:fixed;top:0;left:0;right:0;height:230px;pointer-events:none;z-index:0;opacity:var(--wave-opacity)}
+.bg-wave-bottom{position:fixed;bottom:0;left:0;right:0;height:140px;pointer-events:none;z-index:0;opacity:var(--wave-opacity)}
+header,main{position:relative;z-index:1}
+
 /* Header */
-.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}
-.brand{display:flex;align-items:flex-start;gap:12px;min-width:0}
-.app-icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#10b981 0%,#1e40af 100%);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none;box-shadow:0 8px 18px rgba(16,185,129,0.28)}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:15px}
+.brand{display:flex;align-items:flex-start;gap:11px;min-width:0;flex:1}
+.app-icon{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#10b981 0%,#1d4ed8 100%);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(16,185,129,0.26)}
+.brand-text{min-width:0;flex:1}
 .brand h1{font-size:20px;font-weight:800;color:var(--navy);margin:0;line-height:1.12;letter-spacing:-0.2px}
-.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:99px;background:var(--emerald-soft);color:var(--emerald-dark);font-weight:750;margin-top:5px}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:99px;background:var(--emerald-pill);color:#15803d;font-weight:800;margin-top:5px;white-space:nowrap;width:max-content;max-width:100%}
+[data-theme="dark"] .sync-pill{color:#4ade80}
 .brand p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.35}
-.actions{display:flex;align-items:center;gap:7px;flex:none;padding-top:2px}
-.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;font-size:16px;box-shadow:0 4px 10px rgba(15,23,42,0.05)}
-.avatar-btn{display:flex;align-items:center;gap:6px;padding:4px 11px 4px 5px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;font-weight:700;box-shadow:0 4px 10px rgba(15,23,42,0.05)}
+.actions{display:flex;align-items:center;gap:6px;flex:none;padding-top:3px}
+.icon-btn{width:37px;height:37px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--navy);display:grid;place-items:center;box-shadow:0 4px 12px rgba(19,33,76,0.06)}
+.avatar-btn{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--navy);font-size:12px;font-weight:750;box-shadow:0 4px 12px rgba(19,33,76,0.06)}
 .avatar-btn img,.avatar-fallback{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .avatar-fallback{background:#ea580c;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
 
 /* Cards */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card{background:var(--surface);border:1px solid rgba(226,232,240,0.85);border-radius:22px;padding:15px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+[data-theme="dark"] .card{border-color:var(--border)}
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .card-title-row{display:flex;align-items:center;gap:9px;min-width:0}
-.title-badge-icon{width:30px;height:30px;border-radius:9px;background:var(--surface-2);color:var(--navy);display:grid;place-items:center;font-size:15px;flex:none}
+.cal-icon-box{width:30px;height:30px;border-radius:9px;background:var(--indigo-soft);color:var(--indigo);display:grid;place-items:center;flex:none}
 .card-head b{font-size:15.5px;color:var(--navy);font-weight:800}
 .note{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0}
-.pill-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:var(--surface-2);color:var(--navy);font-size:11.5px;font-weight:750;white-space:nowrap}
+.pill-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;border:1px solid #dbe4f0;background:#eef3fa;color:var(--navy);font-size:11.5px;font-weight:750;white-space:nowrap}
+[data-theme="dark"] .pill-btn{background:var(--surface-2);border-color:var(--border)}
 
 /* Exam Header Card */
-.exam-header-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px;margin-bottom:18px;box-shadow:var(--shadow)}
-.exam-rem-pill{font-size:12px;font-weight:750;padding:6px 13px;border-radius:99px;background:var(--emerald-soft);color:var(--emerald-dark);border:1px solid rgba(22,163,74,0.3);white-space:nowrap}
+.exam-header-card{background:var(--surface);border:1px solid rgba(226,232,240,0.85);border-radius:22px;padding:15px 16px;margin-bottom:20px;box-shadow:var(--shadow)}
+[data-theme="dark"] .exam-header-card{border-color:var(--border)}
+.exam-rem-pill{font-size:12px;font-weight:800;padding:6px 13px;border-radius:99px;background:#e6f9ee;color:#15803d;border:1px solid #86efac;white-space:nowrap}
+[data-theme="dark"] .exam-rem-pill{background:var(--emerald-pill);color:#4ade80;border-color:rgba(74,222,128,0.35)}
 
-/* Featured Next Exam Green Box */
-.next-exam-featured{position:relative;background:var(--emerald-card);border:2.5px solid var(--emerald-border);border-radius:24px;padding:24px 15px 16px;margin-bottom:14px;box-shadow:0 12px 28px rgba(22,163,74,0.14)}
-.floating-top-pill{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#16a34a,#15803d);color:#fff;font-size:12.5px;font-weight:800;padding:5px 18px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 6px 14px rgba(22,163,74,0.3)}
-.countdown-hero-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 14px}
-.cal-orb{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#34d399,#059669);display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(16,185,129,0.28);position:relative}
-.cal-orb-inner{width:32px;height:32px;background:#fff;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 5px rgba(0,0,0,0.15)}
-.cal-orb-top{height:8px;background:#0d9488}
-.cal-orb-dots{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:4px}
-.cal-orb-dots span{background:#94a3b8;border-radius:50%}
-.countdown-big-text{font-size:21px;font-weight:850;color:#064e3b;line-height:1.25;text-align:center;font-variant-numeric:tabular-nums}
-[data-theme="dark"] .countdown-big-text{color:#ecfdf5}
-.exam-date-white-box{background:var(--surface);border-radius:16px;padding:11px 14px;text-align:center;margin-bottom:11px;box-shadow:0 4px 12px rgba(15,23,42,0.05)}
-.exam-date-white-box strong{display:block;font-size:14.5px;color:var(--navy);font-weight:800}
-.exam-date-white-box span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);font-weight:650;margin-top:3px}
-.exam-paper-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border-radius:13px;padding:10px 13px;margin-bottom:7px;font-size:13px;box-shadow:0 2px 8px rgba(15,23,42,0.04)}
+/* Featured Next Exam Green Box (Pixel-matched to Mockup) */
+.next-exam-featured{position:relative;background:var(--emerald-card);border:2.5px solid var(--emerald-border);border-radius:26px;padding:24px 14px 15px;margin-bottom:14px;box-shadow:inset 0 0 24px rgba(22,163,74,0.12), 0 12px 26px rgba(22,163,74,0.13)}
+.floating-top-pill{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#22c55e 0%,#15803d 100%);color:#fff;font-size:12.5px;font-weight:800;padding:5px 18px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 5px 14px rgba(21,128,61,0.32)}
+.countdown-hero-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 14px}
+.sparkle-orb-wrap{position:relative;width:62px;height:62px;display:grid;place-items:center;flex:none}
+.countdown-big-text{font-size:21.5px;font-weight:850;color:var(--emerald-dark);line-height:1.25;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-0.2px}
+.exam-date-white-box{background:var(--surface);border-radius:999px;padding:10px 18px;text-align:center;margin-bottom:12px;box-shadow:0 4px 12px rgba(19,33,76,0.06)}
+.exam-date-white-box strong{display:block;font-size:14px;color:var(--navy);font-weight:800}
+.exam-date-white-box span{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;color:#475569;font-weight:650;margin-top:2px}
+[data-theme="dark"] .exam-date-white-box span{color:var(--muted)}
+.exam-paper-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border-radius:14px;padding:10px 13px;margin-bottom:7px;font-size:13px;box-shadow:0 3px 10px rgba(19,33,76,0.04)}
 .exam-paper-pill:last-child{margin-bottom:0}
-.paper-left{display:flex;align-items:center;gap:8px;min-width:0}
+.paper-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .green-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:none}
 .paper-code{color:#15803d;font-weight:800;white-space:nowrap}
 [data-theme="dark"] .paper-code{color:#4ade80}
-.paper-title{color:var(--navy);font-weight:650}
-.chev{color:var(--muted);font-weight:700;flex:none}
+.paper-title{color:var(--navy);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{color:#64748b;font-size:16px;font-weight:700;flex:none;line-height:1}
 
 /* Upcoming Exams Card */
-.upcoming-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px}
+.upcoming-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px}
 .upcoming-left{min-width:0;flex:1}
 .upcoming-left strong{display:block;font-size:14px;color:var(--navy);font-weight:800}
 .upcoming-left span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
-.amber-time-pill{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--amber-soft);color:var(--amber-fg);font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:12px;white-space:nowrap}
+.amber-time-pill{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--amber-soft);color:var(--amber-fg);font-size:11.5px;font-weight:800;padding:9px 11px;border-radius:13px;white-space:nowrap}
 
 /* Today's Routine Rows */
-.routine-row{display:flex;align-items:center;gap:11px;padding:9px 10px;background:var(--surface-2);border-radius:14px;margin-bottom:8px;border:1px solid var(--border)}
+.routine-row{display:flex;align-items:center;gap:11px;padding:9px 11px;background:var(--surface-2);border-radius:14px;margin-bottom:8px}
 .routine-row:last-child{margin-bottom:0}
-.time-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);padding:6px 9px;border-radius:99px;font-size:11.5px;font-weight:800;color:var(--navy);white-space:nowrap;flex:none}
+.time-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);padding:6px 10px;border-radius:99px;font-size:11.5px;font-weight:800;color:var(--navy);white-space:nowrap;flex:none}
+.routine-dot{width:4px;height:4px;border-radius:50%;background:#94a3b8;flex:none}
 .routine-info-col{min-width:0;flex:1}
 .routine-subj{font-size:13.5px;font-weight:800;color:var(--navy)}
 .routine-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
-.weekly-day-title{display:inline-block;font-size:11.5px;font-weight:750;background:var(--emerald-soft);color:var(--emerald-dark);padding:4px 10px;border-radius:99px;margin:12px 0 8px}
+.weekly-day-title{display:inline-block;font-size:11.5px;font-weight:750;background:var(--emerald-pill);color:#15803d;padding:4px 10px;border-radius:99px;margin:12px 0 8px}
 
 /* Hero Attendance Summary Card */
 .hero{background:var(--hero-bg);color:var(--hero-text);border-radius:22px;padding:18px 16px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--glass-border)}
@@ -229,7 +241,7 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 /* Telegram & Footer */
 .telegram-link{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:14px;background:#229ed9;color:#fff;text-decoration:none;font-size:13.5px;font-weight:750}
 .telegram-link svg{width:20px;height:20px;flex:none}
-.footer-tagline{text-align:center;padding:12px 10px 4px;font-size:13px;font-style:italic;font-weight:650;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:7px}
+.footer-tagline{text-align:center;padding:14px 10px 4px;font-size:13px;font-style:italic;font-weight:650;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:8px}
 .credit{text-align:center;padding:8px 10px 8px}
 .credit-box{display:inline-block;padding:10px 22px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
 .credit-label{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
@@ -238,16 +250,34 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 @media(max-width:360px){
   .hero-grid{grid-template-columns:1fr;text-align:center}
   .stats4{grid-template-columns:repeat(2,1fr)}
-  .countdown-big-text{font-size:18px}
+  .countdown-big-text{font-size:18.5px}
 }
 </style>
 </head>
 <body>
 
+<!-- Soft Mint-Blue Top & Bottom Wave SVG Backgrounds -->
+<svg class="bg-wave-top" viewBox="0 0 1440 320" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="topWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#d1fae5" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#topWaveGrad)" d="M0,0 L1440,0 L1440,220 C1180,290 880,150 560,210 C320,255 140,190 0,230 Z"></path>
+</svg>
+
+<svg class="bg-wave-bottom" viewBox="0 0 1440 200" preserveAspectRatio="none">
+  <path fill="#bbf7d0" fill-opacity="0.55" d="M0,120 C360,40 720,170 1080,90 C1260,50 1380,80 1440,100 L1440,200 L0,200 Z"></path>
+</svg>
+
 <!-- Login Screen -->
 <div id="login" class="loginwrap">
   <div class="loginbox">
-    <div class="app-icon" style="width:56px;height:56px;font-size:28px;margin:0 auto 14px">✓</div>
+    <div class="app-icon" style="width:56px;height:56px;margin:0 auto 14px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
     <h1 style="font-size:22px;margin:0;color:var(--navy)">Class Attendance</h1>
     <p class="note" style="margin:8px 0 20px">আপনার উপস্থিতির তথ্য ক্লাউডে সংরক্ষণ ও সব ডিভাইসে সিঙ্ক করতে Google দিয়ে লগইন করুন।</p>
     <button id="googleLogin" class="googlebtn"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""> Google দিয়ে লগইন করুন</button>
@@ -258,16 +288,25 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 <!-- Top Header -->
 <header class="topbar">
   <div class="brand">
-    <div class="app-icon">✓</div>
-    <div style="min-width:0">
+    <div class="app-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="brand-text">
       <h1>Class<br>Attendance</h1>
-      <span id="syncStatus" class="sync-pill">☁️ ক্লাউড সিঙ্ক চালু</span>
+      <span id="syncStatus" class="sync-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#16a34a"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><polyline points="9.5 13.5 11.5 15.5 15.5 11.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="syncText">ক্লাউড সিঙ্ক চালু</span>
+      </span>
       <p>ব্যক্তিগত ক্লাসের উপস্থিতির হিসাব</p>
     </div>
   </div>
   <div class="actions">
-    <button id="themeToggle" class="icon-btn" title="থিম পরিবর্তন করুন" aria-label="থিম পরিবর্তন">🌙</button>
-    <button id="settingsBtn" class="icon-btn" title="সেটিংস" aria-label="সেটিংস">⚙️</button>
+    <button id="themeToggle" class="icon-btn" title="থিম পরিবর্তন করুন" aria-label="থিম পরিবর্তন">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#facc15"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button id="settingsBtn" class="icon-btn" title="সেটিংস" aria-label="সেটিংস">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    </button>
     <button id="logout" class="avatar-btn hide" title="লগআউট">
       <img id="avatar" class="hide" alt="">
       <span id="avatarFallback" class="avatar-fallback">T</span>
@@ -277,14 +316,16 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 </header>
 
 <main id="app" class="hide">
-  <!-- Dynamic Exam Section (Matches Screenshot Style) -->
+  <!-- Dynamic Exam Section (Matches Mockup Pixel-for-Pixel) -->
   <div id="examDynamicBody"></div>
 
   <!-- Today's Class Routine Card -->
   <section class="card" id="routineCard">
     <div class="card-head">
       <div class="card-title-row">
-        <div class="title-badge-icon">📅</div>
+        <div class="cal-icon-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/><circle cx="8" cy="18" r="1" fill="currentColor"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+        </div>
         <b id="routineTitle">আজকের রুটিন (বৃহস্পতিবার)</b>
       </div>
       <button class="pill-btn" id="fullRoutineBtn">পূর্ণ রুটিন →</button>
@@ -388,7 +429,10 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
     </a>
   </section>
 
-  <div class="footer-tagline">🎓 Study Smart • Be Successful</div>
+  <div class="footer-tagline">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#1e3a8a"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 14.27L5 13.45V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.55l-7 3.82z"/></svg>
+    <span>Study Smart &nbsp;•&nbsp; Be Successful</span>
+  </div>
   <footer class="credit">
     <div class="credit-box">
       <div class="credit-label">Developed by</div>
@@ -500,6 +544,9 @@ const key=(y,m)=>`${y}-${pad(m+1)}`;
 const mi=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
 const bnDigits=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 
+const calSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/><circle cx="8" cy="18" r="1" fill="currentColor"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>`;
+const clockSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+
 /* Economics 1st Incourse Exam 2026 Schedule (Switches automatically after 2:30 PM on exam day) */
 const examSchedule = [
   {
@@ -580,7 +627,7 @@ function renderExamCountdown() {
     <section class="exam-header-card">
       <div class="card-head" style="margin-bottom:6px">
         <div class="card-title-row">
-          <div class="title-badge-icon">📅</div>
+          <div class="cal-icon-box">${calSvg}</div>
           <b style="font-size:16.5px;line-height:1.25">প্রথম ইনকোর্স<br>পরীক্ষা-২০২৬</b>
         </div>
         <span class="exam-rem-pill">বাকি ${bnDigits(activeExams.length)}টি পরীক্ষা</span>
@@ -589,20 +636,37 @@ function renderExamCountdown() {
     </section>
 
     <section class="next-exam-featured">
-      <div class="floating-top-pill">⭐ ${badgeText}</div>
+      <div class="floating-top-pill">★ ${badgeText}</div>
       <div class="countdown-hero-row">
-        <div class="cal-orb" aria-hidden="true">
-          <div class="cal-orb-inner">
-            <div class="cal-orb-top"></div>
-            <div class="cal-orb-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          </div>
+        <div class="sparkle-orb-wrap" aria-hidden="true">
+          <svg width="62" height="62" viewBox="0 0 64 64">
+            <defs>
+              <radialGradient id="orbGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </radialGradient>
+            </defs>
+            <line x1="9" y1="15" x2="14" y2="19" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="55" y1="15" x2="50" y2="19" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="16" y1="8" x2="19" y2="13" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="48" y1="8" x2="45" y2="13" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="32" cy="34" r="24" fill="url(#orbGrad)"/>
+            <rect x="20" y="22" width="24" height="23" rx="4.5" fill="#ffffff"/>
+            <path d="M20 26.5C20 24 22 22 24.5 22h15C42 22 44 24 44 26.5V29H20v-2.5z" fill="#0d9488"/>
+            <circle cx="25.5" cy="33.5" r="1.6" fill="#64748b"/>
+            <circle cx="32" cy="33.5" r="1.6" fill="#64748b"/>
+            <circle cx="38.5" cy="33.5" r="1.6" fill="#64748b"/>
+            <circle cx="25.5" cy="39" r="1.6" fill="#64748b"/>
+            <circle cx="32" cy="39" r="1.6" fill="#16a34a"/>
+            <circle cx="38.5" cy="39" r="1.6" fill="#64748b"/>
+          </svg>
         </div>
         <div class="countdown-big-text">${bigTimerHtml}</div>
       </div>
 
       <div class="exam-date-white-box">
         <strong>${badgeText}: ${nextEx.dateLabel}</strong>
-        <span>🕒 সময়: দুপুর ১:০০ &nbsp;•&nbsp; কক্ষ নং-৩৯</span>
+        <span>${clockSvg} সময়: দুপুর ১:০০</span>
       </div>
 
       <div>
@@ -611,7 +675,7 @@ function renderExamCountdown() {
             <div class="paper-left">
               <span class="green-dot"></span>
               <span class="paper-code">${p.code}</span>
-              <span class="paper-title">— ${p.title}</span>
+              <span class="paper-title">– ${p.title}</span>
             </div>
             <span class="chev">›</span>
           </div>
@@ -629,7 +693,9 @@ function renderExamCountdown() {
       <section class="card">
         <div class="card-head">
           <div class="card-title-row">
-            <div class="title-badge-icon" style="border-radius:50%;background:#1e3a8a;color:#fff;font-size:13px">✓</div>
+            <div class="cal-icon-box" style="border-radius:50%;background:#1e3a8a;color:#fff">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
             <b>পরবর্তী পরীক্ষাসমূহ:</b>
           </div>
           <button type="button" class="pill-btn" id="openFullExamBtn">সব দেখুন →</button>
@@ -704,14 +770,16 @@ const dayNamesBN = ["রবিবার", "সোমবার", "মঙ্গল
 /* Theme Management */
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme',t);
-  $('themeToggle').textContent=t==='dark'?'☀️':'🌙';
-  $('metaTheme').setAttribute('content',t==='dark'?'#090e17':'#eef6fb');
+  $('themeToggle').innerHTML = t==='dark'
+    ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
+    : `<svg width="18" height="18" viewBox="0 0 24 24" fill="#facc15"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+  $('metaTheme').setAttribute('content',t==='dark'?'#090e17':'#e6f6f0');
   localStorage.setItem(K_THEME,t);
 }
 applyTheme(localStorage.getItem(K_THEME)||'light');
 $('themeToggle').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
-function status(t){$('syncStatus').textContent='☁️ '+t}
+function status(t){$('syncText').textContent=t}
 
 function getEffectiveMonthData(y,m){
   const k=key(y,m);
@@ -843,7 +911,8 @@ function renderRoutine(){
       const row = document.createElement('div');
       row.className = 'routine-row';
       row.innerHTML = `
-        <span class="time-chip">🕒 ${cl.time}</span>
+        <span class="time-chip">${clockSvg} ${cl.time}</span>
+        <span class="routine-dot"></span>
         <div class="routine-info-col">
           <div class="routine-subj">${bnDigits(index + 1)}. ${cl.name}</div>
           <div class="routine-sub">${cl.info}</div>
@@ -874,7 +943,8 @@ function renderRoutine(){
         const item = document.createElement('div');
         item.className = 'routine-row';
         item.innerHTML = `
-          <span class="time-chip" style="font-size:11px">🕒 ${cl.time}</span>
+          <span class="time-chip" style="font-size:11px">${clockSvg} ${cl.time}</span>
+          <span class="routine-dot"></span>
           <div class="routine-info-col">
             <div class="routine-subj" style="font-size:13px">${bnDigits(idx+1)}. ${cl.name}</div>
             <div class="routine-sub" style="font-size:11px">${cl.info}</div>
@@ -1042,7 +1112,7 @@ $('downloadReportBtn').onclick=()=>{
   c.width=800;c.height=460;
   const ctx=c.getContext('2d');
   const grad=ctx.createLinearGradient(0,0,800,460);
-  grad.addColorStop(0,'#172554');grad.addColorStop(1,'#14532d');
+  grad.addColorStop(0,'#13214c');grad.addColorStop(1,'#0f5132');
   ctx.fillStyle=grad;ctx.fillRect(0,0,800,460);
   ctx.fillStyle='#ffffff';ctx.font='bold 30px sans-serif';
   ctx.fillText('Class Attendance Report',45,65);
@@ -1071,7 +1141,7 @@ $('downloadReportBtn').onclick=()=>{
   a.click();
 };
 
-/* Cloud Sync (Full Overwrite so deleted/cleared dates stay deleted in Firestore) */
+/* Cloud Sync */
 function queueCloudSave(){
   if(!currentUser||!cloudRef)return;
   status('সিঙ্ক হচ্ছে…');
