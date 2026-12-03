@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" id="metaTheme" content="#f8fafc">
+<meta name="theme-color" id="metaTheme" content="#eef6fb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <title>Class Attendance — Taif Ahmed</title>
@@ -14,52 +14,64 @@ if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry'
 </script>
 <style>
 :root{
-  --bg:#f8fafc;
+  --bg:#f4f7fb;
+  --bg-top:radial-gradient(120% 240px at 85% 0%, #d1fae5 0%, #e0f2fe 45%, #f4f7fb 100%);
   --surface:#ffffff;
   --surface-2:#f1f5f9;
   --border:#e2e8f0;
+  --navy:#172554;
   --text:#0f172a;
   --muted:#64748b;
-  --hero-bg:linear-gradient(135deg,#1e1b4b 0%,#134e4a 100%);
+  --emerald:#16a34a;
+  --emerald-dark:#15803d;
+  --emerald-soft:#dcfce7;
+  --emerald-card:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);
+  --emerald-border:#16a34a;
+  --amber-soft:#ffedd5;
+  --amber-fg:#c2410c;
+  --hero-bg:linear-gradient(135deg,#172554 0%,#14532d 100%);
   --hero-text:#ffffff;
   --ring-track:rgba(255,255,255,0.18);
   --ring-fill:#34d399;
   --glass:rgba(255,255,255,0.12);
-  --glass-border:rgba(255,255,255,0.18);
+  --glass-border:rgba(255,255,255,0.2);
   --p-bg:#dcfce7;--p-fg:#15803d;--p-dot:#16a34a;--p-border:#bbf7d0;
   --a-bg:#fee2e2;--a-fg:#b91c1c;--a-dot:#dc2626;--a-border:#fecaca;
   --h-bg:#e0f2fe;--h-fg:#0369a1;--h-dot:#0284c7;--h-border:#bae6fd;
-  --exam-bg:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);
-  --exam-border:#fcd34d;
-  --exam-accent:#b45309;
-  --accent:#176b43;
-  --shadow:0 8px 24px rgba(15,23,42,0.05);
+  --accent:#16a34a;
+  --shadow:0 10px 26px rgba(15,23,42,0.06);
 }
 [data-theme="dark"]{
-  --bg:#0b0f17;
-  --surface:#131926;
-  --surface-2:#1c2436;
-  --border:#263147;
+  --bg:#090e17;
+  --bg-top:radial-gradient(120% 240px at 85% 0%, rgba(16,185,129,0.18) 0%, rgba(30,58,138,0.16) 45%, #090e17 100%);
+  --surface:#121a29;
+  --surface-2:#192336;
+  --border:#25334d;
+  --navy:#f8fafc;
   --text:#f1f5f9;
   --muted:#94a3b8;
-  --hero-bg:linear-gradient(135deg,#171c2c 0%,#1e1b38 60%,#2a211b 100%);
+  --emerald:#22c55e;
+  --emerald-dark:#4ade80;
+  --emerald-soft:rgba(34,197,94,0.16);
+  --emerald-card:linear-gradient(135deg,#0f2922 0%,#132a35 100%);
+  --emerald-border:#22c55e;
+  --amber-soft:rgba(245,158,11,0.16);
+  --amber-fg:#fbbf24;
+  --hero-bg:linear-gradient(135deg,#131c31 0%,#102a27 100%);
   --hero-text:#f8fafc;
   --ring-track:rgba(255,255,255,0.12);
-  --ring-fill:#fbbf24;
+  --ring-fill:#34d399;
   --glass:rgba(255,255,255,0.06);
-  --glass-border:rgba(251,191,36,0.22);
-  --p-bg:rgba(22,163,74,0.16);--p-fg:#4ade80;--p-dot:#22c55e;--p-border:rgba(74,222,128,0.45);
-  --a-bg:rgba(220,38,38,0.16);--a-fg:#f87171;--a-dot:#ef4444;--a-border:rgba(248,113,113,0.45);
-  --h-bg:rgba(2,132,199,0.16);--h-fg:#38bdf8;--h-dot:#0ea5e9;--h-border:rgba(56,189,248,0.45);
-  --exam-bg:linear-gradient(135deg,#1e1b2e 0%,#292018 100%);
-  --exam-border:rgba(251,191,36,0.35);
-  --exam-accent:#fbbf24;
-  --accent:#fbbf24;
-  --shadow:0 10px 28px rgba(0,0,0,0.35);
+  --glass-border:rgba(52,211,153,0.22);
+  --p-bg:rgba(22,163,74,0.18);--p-fg:#4ade80;--p-dot:#22c55e;--p-border:rgba(74,222,128,0.45);
+  --a-bg:rgba(220,38,38,0.18);--a-fg:#f87171;--a-dot:#ef4444;--a-border:rgba(248,113,113,0.45);
+  --h-bg:rgba(2,132,199,0.18);--h-fg:#38bdf8;--h-dot:#0ea5e9;--h-border:rgba(56,189,248,0.45);
+  --accent:#34d399;
+  --shadow:0 12px 30px rgba(0,0,0,0.4);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;transition:background .25s,color .25s}
-body{padding:14px 12px 34px;max-width:600px;margin:auto}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);background-image:var(--bg-top);background-repeat:no-repeat;color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:background .25s,color .25s}
+body{padding:16px 13px 34px;max-width:560px;margin:auto}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hide{display:none!important}
@@ -68,65 +80,92 @@ button{cursor:pointer}
 .fast-loading-user #app { display: block !important; }
 
 /* Header */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.app-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#176b43,#1e3a8a);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:800;flex:none;box-shadow:0 4px 12px rgba(23,107,67,0.25)}
-[data-theme="dark"] .app-icon{background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0f17}
-.brand h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
-.sync-pill{font-size:10.5px;padding:3px 8px;border-radius:99px;background:var(--p-bg);color:var(--p-fg);font-weight:700;white-space:nowrap}
-.actions{display:flex;align-items:center;gap:7px;flex:none}
-.icon-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;font-size:16px}
-.avatar-btn{display:flex;align-items:center;gap:6px;padding:4px 9px 4px 4px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:11.5px;font-weight:650}
-.avatar-btn img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}
+.brand{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.app-icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#10b981 0%,#1e40af 100%);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none;box-shadow:0 8px 18px rgba(16,185,129,0.28)}
+.brand h1{font-size:20px;font-weight:800;color:var(--navy);margin:0;line-height:1.12;letter-spacing:-0.2px}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:99px;background:var(--emerald-soft);color:var(--emerald-dark);font-weight:750;margin-top:5px}
+.brand p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.35}
+.actions{display:flex;align-items:center;gap:7px;flex:none;padding-top:2px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;font-size:16px;box-shadow:0 4px 10px rgba(15,23,42,0.05)}
+.avatar-btn{display:flex;align-items:center;gap:6px;padding:4px 11px 4px 5px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;font-weight:700;box-shadow:0 4px 10px rgba(15,23,42,0.05)}
+.avatar-btn img,.avatar-fallback{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.avatar-fallback{background:#ea580c;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
 
-/* Exam Routine Card */
-.exam-card{background:var(--exam-bg);border:1.5px solid var(--exam-border);border-radius:20px;padding:15px;margin-bottom:13px;box-shadow:var(--shadow)}
-.exam-badge{font-size:11px;font-weight:750;padding:4px 10px;border-radius:99px;background:var(--surface);color:var(--exam-accent);border:1px solid var(--exam-border);white-space:nowrap}
-.exam-next-box{background:var(--surface);border:1px solid var(--exam-border);border-radius:15px;padding:12px;margin:10px 0 8px}
-.exam-timer{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--exam-accent);background:var(--surface-2);padding:5px 11px;border-radius:99px;margin-top:6px;font-variant-numeric:tabular-nums}
-.exam-sub-list{display:flex;flex-direction:column;gap:6px;margin-top:9px}
-.exam-sub-row{font-size:12.5px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);line-height:1.4}
-.exam-sub-row strong{color:var(--accent);font-weight:750}
-.exam-upcoming-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-top:6px;font-size:12px}
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.card-title-row{display:flex;align-items:center;gap:9px;min-width:0}
+.title-badge-icon{width:30px;height:30px;border-radius:9px;background:var(--surface-2);color:var(--navy);display:grid;place-items:center;font-size:15px;flex:none}
+.card-head b{font-size:15.5px;color:var(--navy);font-weight:800}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0}
+.pill-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:var(--surface-2);color:var(--navy);font-size:11.5px;font-weight:750;white-space:nowrap}
 
-/* Routine Section */
-.routine-box{margin-top:8px}
-.routine-item{display:flex;align-items:center;gap:12px;padding:11px 12px;background:var(--surface-2);border-radius:14px;border:1px solid var(--border);margin-bottom:8px}
-.routine-time{flex:none;width:85px;font-size:12.5px;font-weight:750;color:var(--text)}
-.routine-details{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.routine-name{font-size:13.5px;font-weight:750;color:var(--text)}
-.routine-info{font-size:11.5px;color:var(--muted);font-weight:550}
-.weekly-day-title{display:inline-block;font-size:11.5px;font-weight:750;background:var(--p-bg);color:var(--p-fg);padding:4px 9px;border-radius:99px;margin:12px 0 8px}
+/* Exam Header Card */
+.exam-header-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px;margin-bottom:18px;box-shadow:var(--shadow)}
+.exam-rem-pill{font-size:12px;font-weight:750;padding:6px 13px;border-radius:99px;background:var(--emerald-soft);color:var(--emerald-dark);border:1px solid rgba(22,163,74,0.3);white-space:nowrap}
 
-/* Hero Summary Card */
-.hero{background:var(--hero-bg);color:var(--hero-text);border-radius:22px;padding:18px 16px;margin-bottom:13px;box-shadow:var(--shadow);border:1px solid var(--glass-border)}
+/* Featured Next Exam Green Box */
+.next-exam-featured{position:relative;background:var(--emerald-card);border:2.5px solid var(--emerald-border);border-radius:24px;padding:24px 15px 16px;margin-bottom:14px;box-shadow:0 12px 28px rgba(22,163,74,0.14)}
+.floating-top-pill{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#16a34a,#15803d);color:#fff;font-size:12.5px;font-weight:800;padding:5px 18px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 6px 14px rgba(22,163,74,0.3)}
+.countdown-hero-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 14px}
+.cal-orb{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#34d399,#059669);display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(16,185,129,0.28);position:relative}
+.cal-orb-inner{width:32px;height:32px;background:#fff;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 5px rgba(0,0,0,0.15)}
+.cal-orb-top{height:8px;background:#0d9488}
+.cal-orb-dots{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:4px}
+.cal-orb-dots span{background:#94a3b8;border-radius:50%}
+.countdown-big-text{font-size:21px;font-weight:850;color:#064e3b;line-height:1.25;text-align:center;font-variant-numeric:tabular-nums}
+[data-theme="dark"] .countdown-big-text{color:#ecfdf5}
+.exam-date-white-box{background:var(--surface);border-radius:16px;padding:11px 14px;text-align:center;margin-bottom:11px;box-shadow:0 4px 12px rgba(15,23,42,0.05)}
+.exam-date-white-box strong{display:block;font-size:14.5px;color:var(--navy);font-weight:800}
+.exam-date-white-box span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);font-weight:650;margin-top:3px}
+.exam-paper-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border-radius:13px;padding:10px 13px;margin-bottom:7px;font-size:13px;box-shadow:0 2px 8px rgba(15,23,42,0.04)}
+.exam-paper-pill:last-child{margin-bottom:0}
+.paper-left{display:flex;align-items:center;gap:8px;min-width:0}
+.green-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:none}
+.paper-code{color:#15803d;font-weight:800;white-space:nowrap}
+[data-theme="dark"] .paper-code{color:#4ade80}
+.paper-title{color:var(--navy);font-weight:650}
+.chev{color:var(--muted);font-weight:700;flex:none}
+
+/* Upcoming Exams Card */
+.upcoming-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px}
+.upcoming-left{min-width:0;flex:1}
+.upcoming-left strong{display:block;font-size:14px;color:var(--navy);font-weight:800}
+.upcoming-left span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.amber-time-pill{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--amber-soft);color:var(--amber-fg);font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:12px;white-space:nowrap}
+
+/* Today's Routine Rows */
+.routine-row{display:flex;align-items:center;gap:11px;padding:9px 10px;background:var(--surface-2);border-radius:14px;margin-bottom:8px;border:1px solid var(--border)}
+.routine-row:last-child{margin-bottom:0}
+.time-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);padding:6px 9px;border-radius:99px;font-size:11.5px;font-weight:800;color:var(--navy);white-space:nowrap;flex:none}
+.routine-info-col{min-width:0;flex:1}
+.routine-subj{font-size:13.5px;font-weight:800;color:var(--navy)}
+.routine-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.weekly-day-title{display:inline-block;font-size:11.5px;font-weight:750;background:var(--emerald-soft);color:var(--emerald-dark);padding:4px 10px;border-radius:99px;margin:12px 0 8px}
+
+/* Hero Attendance Summary Card */
+.hero{background:var(--hero-bg);color:var(--hero-text);border-radius:22px;padding:18px 16px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--glass-border)}
 .hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.hero-title{font-size:13px;font-weight:700;opacity:.9}
-.target-badge{font-size:11px;padding:4px 9px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-border);font-weight:650}
-.hero-grid{display:grid;grid-template-columns:126px 1fr;gap:14px;align-items:center}
-.ring-wrap{position:relative;width:120px;height:120px;margin:auto;display:grid;place-items:center}
-.ring-wrap svg{width:120px;height:120px;transform:rotate(-90deg)}
+.hero-title{font-size:13px;font-weight:700;opacity:.92}
+.target-badge{font-size:11px;padding:4px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-border);font-weight:700}
+.hero-grid{display:grid;grid-template-columns:122px 1fr;gap:14px;align-items:center}
+.ring-wrap{position:relative;width:116px;height:116px;margin:auto;display:grid;place-items:center}
+.ring-wrap svg{width:116px;height:116px;transform:rotate(-90deg)}
 .ring-track{fill:none;stroke:var(--ring-track);stroke-width:10}
 .ring-progress{fill:none;stroke:var(--ring-fill);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .45s ease}
 .ring-center{position:absolute;text-align:center}
-.ring-center b{display:block;font-size:23px;line-height:1.1}
-.ring-center span{font-size:10px;opacity:.82}
-.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mini-box{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:10px 8px;text-align:center;backdrop-filter:blur(8px)}
-.mini-box span{display:block;font-size:11px;opacity:.85;margin-bottom:4px}
-.mini-box b{font-size:21px;display:block}
-.goal-advice{margin-top:12px;padding:9px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-border);font-size:12px;line-height:1.45}
-
-/* Cards */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:15px;margin-bottom:13px;box-shadow:var(--shadow)}
-.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.card-head b{font-size:15px}
-.note{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0}
+.ring-center b{display:block;font-size:22px;line-height:1.1}
+.ring-center span{font-size:10px;opacity:.85}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mini-box{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:9px 6px;text-align:center}
+.mini-box span{display:block;font-size:11px;opacity:.88;margin-bottom:3px}
+.mini-box b{font-size:20px;display:block}
+.goal-advice{margin-top:11px;padding:9px 11px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-border);font-size:12px;line-height:1.45}
 
 /* Quick Mark Today */
 .quick-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.qbtn{border:1px solid var(--border);border-radius:12px;padding:10px 6px;font-size:12.5px;font-weight:700;background:var(--surface-2);color:var(--text);transition:transform .1s}
+.qbtn{border:1px solid var(--border);border-radius:12px;padding:10px 6px;font-size:12.5px;font-weight:750;background:var(--surface-2);color:var(--text);transition:transform .1s}
 .qbtn:active{transform:scale(.97)}
 .qbtn.active-p{background:var(--p-bg);color:var(--p-fg);border-color:var(--p-border)}
 .qbtn.active-a{background:var(--a-bg);color:var(--a-fg);border-color:var(--a-border)}
@@ -134,15 +173,15 @@ button{cursor:pointer}
 
 /* Calendar */
 .monthbar{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:8px;margin-bottom:12px}
-.monthbar strong{text-align:center;font-size:16px}
+.monthbar strong{text-align:center;font-size:16px;color:var(--navy)}
 .nav-btn{height:36px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:18px;font-weight:700}
 .week,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;width:100%}
-.week div{text-align:center;font-size:11.5px;color:var(--muted);font-weight:650;padding:4px 0}
+.week div{text-align:center;font-size:11.5px;color:var(--muted);font-weight:700;padding:4px 0}
 .day{position:relative;width:100%;min-height:50px;padding:4px 2px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .08s}
 .day:active{transform:scale(.95)}
 .day.today{box-shadow:0 0 0 2px var(--accent)}
 .day b{font-size:14px;display:flex;align-items:center;gap:3px}
-.day small{font-size:9px;font-weight:700;white-space:nowrap}
+.day small{font-size:9px;font-weight:750;white-space:nowrap}
 .day .sdot{width:6px;height:6px;border-radius:50%;display:inline-block}
 .day.p{background:var(--p-bg);color:var(--p-fg);border-color:var(--p-border)}
 .day.p .sdot{background:var(--p-dot)}
@@ -163,15 +202,14 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 .stat b{font-size:18px;display:block}
 .stat span{font-size:10.5px;color:var(--muted)}
 .btn{border:1px solid var(--border);border-radius:11px;padding:9px 12px;background:var(--surface-2);color:var(--text);font-size:12.5px;font-weight:700}
-.btn.primary{background:#176b43;color:#fff;border-color:#176b43}
-[data-theme="dark"] .btn.primary{background:#fbbf24;color:#0b0f17;border-color:#fbbf24}
+.btn.primary{background:#16a34a;color:#fff;border-color:#16a34a}
 
 /* Weekend Pills */
 .wk-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .wk-pill{padding:6px 10px;border-radius:99px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;font-weight:650}
 .wk-pill.on{background:var(--h-bg);color:var(--h-fg);border-color:var(--h-border)}
 
-/* Activity & Notes */
+/* Activity */
 .activity{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
 .activity:last-child{border:0}
 .activity-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;flex:none}
@@ -180,7 +218,7 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 
 /* Modal */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:30;display:grid;place-items:center;padding:16px;overflow-y:auto}
-.modal{width:min(100%,450px);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 20px 45px rgba(0,0,0,0.35);max-height:85vh;overflow-y:auto}
+.modal{width:min(100%,450px);background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 20px 45px rgba(0,0,0,0.35);max-height:85vh;overflow-y:auto}
 
 /* Login */
 .loginwrap{position:fixed;inset:0;background:var(--bg);z-index:40;display:grid;place-items:center;padding:20px}
@@ -188,17 +226,19 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 .googlebtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2);color:var(--text);font-weight:700}
 .googlebtn img{width:20px;height:20px}
 
-/* Telegram & Credit */
+/* Telegram & Footer */
 .telegram-link{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:14px;background:#229ed9;color:#fff;text-decoration:none;font-size:13.5px;font-weight:750}
 .telegram-link svg{width:20px;height:20px;flex:none}
-.credit{text-align:center;padding:16px 10px 8px}
-.credit-box{display:inline-block;padding:11px 22px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.footer-tagline{text-align:center;padding:12px 10px 4px;font-size:13px;font-style:italic;font-weight:650;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:7px}
+.credit{text-align:center;padding:8px 10px 8px}
+.credit-box{display:inline-block;padding:10px 22px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
 .credit-label{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.credit-name{font:italic 800 18px Georgia,serif;color:var(--accent);margin-top:2px}
+.credit-name{font:italic 800 17px Georgia,serif;color:var(--accent);margin-top:2px}
 
 @media(max-width:360px){
   .hero-grid{grid-template-columns:1fr;text-align:center}
   .stats4{grid-template-columns:repeat(2,1fr)}
+  .countdown-big-text{font-size:18px}
 }
 </style>
 </head>
@@ -207,8 +247,8 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 <!-- Login Screen -->
 <div id="login" class="loginwrap">
   <div class="loginbox">
-    <div class="app-icon" style="width:54px;height:54px;font-size:26px;margin:0 auto 14px">✓</div>
-    <h1 style="font-size:22px;margin:0">Class Attendance</h1>
+    <div class="app-icon" style="width:56px;height:56px;font-size:28px;margin:0 auto 14px">✓</div>
+    <h1 style="font-size:22px;margin:0;color:var(--navy)">Class Attendance</h1>
     <p class="note" style="margin:8px 0 20px">আপনার উপস্থিতির তথ্য ক্লাউডে সংরক্ষণ ও সব ডিভাইসে সিঙ্ক করতে Google দিয়ে লগইন করুন।</p>
     <button id="googleLogin" class="googlebtn"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""> Google দিয়ে লগইন করুন</button>
     <div id="loginMsg" class="note" style="margin-top:10px"></div>
@@ -220,7 +260,8 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
   <div class="brand">
     <div class="app-icon">✓</div>
     <div style="min-width:0">
-      <h1>Class Attendance <span id="syncStatus" class="sync-pill">অপেক্ষমাণ</span></h1>
+      <h1>Class<br>Attendance</h1>
+      <span id="syncStatus" class="sync-pill">☁️ ক্লাউড সিঙ্ক চালু</span>
       <p>ব্যক্তিগত ক্লাসের উপস্থিতির হিসাব</p>
     </div>
   </div>
@@ -229,32 +270,29 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
     <button id="settingsBtn" class="icon-btn" title="সেটিংস" aria-label="সেটিংস">⚙️</button>
     <button id="logout" class="avatar-btn hide" title="লগআউট">
       <img id="avatar" class="hide" alt="">
-      <span id="userName">লগআউট</span>
+      <span id="avatarFallback" class="avatar-fallback">T</span>
+      <span id="userName">Taif</span>
     </button>
   </div>
 </header>
 
 <main id="app" class="hide">
-  <!-- Economics 1st Incourse Exam 2026 Countdown & Auto-Expiring Schedule Card -->
-  <section class="exam-card hide" id="examCard">
-    <div class="card-head" style="margin-bottom:4px">
-      <b>📝 প্রথম ইনকোর্স পরীক্ষা-২০২৬</b>
-      <span class="exam-badge" id="examRemainingCount">বাকি ৩টি পরীক্ষা</span>
-    </div>
-    <p class="note" style="margin:0 0 8px">অর্থনীতি বিভাগ • ঢাকা কলেজ • সময়: দুপুর ১:০০ থেকে শুরু • কক্ষ নং-৩৯</p>
-    <div id="examDynamicBody"></div>
-  </section>
+  <!-- Dynamic Exam Section (Matches Screenshot Style) -->
+  <div id="examDynamicBody"></div>
 
   <!-- Today's Class Routine Card -->
   <section class="card" id="routineCard">
     <div class="card-head">
-      <b id="routineTitle">আজকের রুটিন (বুধবার)</b>
-      <button class="btn" id="fullRoutineBtn" style="padding:5px 11px;font-size:12px;font-weight:750">পূর্ণ রুটিন</button>
+      <div class="card-title-row">
+        <div class="title-badge-icon">📅</div>
+        <b id="routineTitle">আজকের রুটিন (বৃহস্পতিবার)</b>
+      </div>
+      <button class="pill-btn" id="fullRoutineBtn">পূর্ণ রুটিন →</button>
     </div>
-    <div class="routine-box" id="todayRoutineBox"></div>
+    <div id="todayRoutineBox"></div>
   </section>
 
-  <!-- Hero Summary Card -->
+  <!-- Hero Attendance Summary Card -->
   <section class="hero" id="heroCard">
     <div class="hero-top">
       <span class="hero-title" id="heroMonthLabel">এই মাসের সারাংশ</span>
@@ -286,7 +324,7 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
   <section class="card">
     <div class="card-head">
       <b>আজকের উপস্থিতি (<span id="todayStr"></span>)</b>
-      <button id="todayNoteBtn" class="btn" style="padding:5px 10px;font-size:11.5px">📝 নোট লিখুন</button>
+      <button id="todayNoteBtn" class="pill-btn">📝 নোট লিখুন</button>
     </div>
     <div class="quick-row">
       <button class="qbtn" id="qP" data-val="P">✓ উপস্থিত</button>
@@ -319,7 +357,7 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
   <section class="card" id="reportCard">
     <div class="card-head">
       <b>একাধিক মাসের রিপোর্ট</b>
-      <button id="downloadReportBtn" class="btn primary" style="padding:6px 11px;font-size:11.5px">📥 রিপোর্ট ছবি (PNG)</button>
+      <button id="downloadReportBtn" class="btn primary" style="padding:6px 12px;font-size:11.5px;border-radius:99px">📥 রিপোর্ট ছবি (PNG)</button>
     </div>
     <div class="range">
       <div><label>শুরুর মাস</label><input type="month" id="from"></div>
@@ -350,6 +388,7 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
     </a>
   </section>
 
+  <div class="footer-tagline">🎓 Study Smart • Be Successful</div>
   <footer class="credit">
     <div class="credit-box">
       <div class="credit-label">Developed by</div>
@@ -358,7 +397,16 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
   </footer>
 </main>
 
-<!-- Weekly Routine Modal -->
+<!-- Full Exam Routine Modal -->
+<div id="fullExamModal" class="modal-bg hide">
+  <div class="modal">
+    <div class="card-head"><b>প্রথম ইনকোর্স পরীক্ষা-২০২৬ (পূর্ণ রুটিন)</b><button id="closeFullExam" class="btn" style="padding:4px 10px">✕</button></div>
+    <p class="note" style="margin-bottom:10px">অর্থনীতি বিভাগ • ঢাকা কলেজ • সময়: দুপুর ১:০০ • কক্ষ নং-৩৯</p>
+    <div id="fullExamContainer"></div>
+  </div>
+</div>
+
+<!-- Weekly Class Routine Modal -->
 <div id="weeklyRoutineModal" class="modal-bg hide">
   <div class="modal">
     <div class="card-head"><b>সাপ্তাহিক ক্লাস রুটিন</b><button id="closeWeeklyRoutine" class="btn" style="padding:4px 10px">✕</button></div>
@@ -452,7 +500,7 @@ const key=(y,m)=>`${y}-${pad(m+1)}`;
 const mi=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
 const bnDigits=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 
-/* Economics 1st Incourse Exam 2026 Schedule (Switches to next exam automatically after 2:30 PM on exam day) */
+/* Economics 1st Incourse Exam 2026 Schedule (Switches automatically after 2:30 PM on exam day) */
 const examSchedule = [
   {
     dateLabel: "০২-১২-২০২৬ • বুধবার",
@@ -483,19 +531,16 @@ const examSchedule = [
   }
 ];
 
-function formatCountdownDHMS(ms) {
-  if (ms <= 0) return "০ সেকেন্ড বাকি";
+function formatCountdownTwoLines(ms) {
+  if (ms <= 0) return "০ মিনিট<br>০ সেকেন্ড বাকি";
   const totalSecs = Math.floor(ms / 1000);
   const days = Math.floor(totalSecs / 86400);
   const hrs = Math.floor((totalSecs % 86400) / 3600);
   const mins = Math.floor((totalSecs % 3600) / 60);
   const secs = totalSecs % 60;
-  let parts = [];
-  if (days > 0) parts.push(`${bnDigits(days)} দিন`);
-  if (hrs > 0 || days > 0) parts.push(`${bnDigits(hrs)} ঘণ্টা`);
-  parts.push(`${bnDigits(mins)} মিনিট`);
-  parts.push(`${bnDigits(secs)} সেকেন্ড`);
-  return parts.join(" ") + " বাকি";
+  const line1 = `${bnDigits(pad(days))} দিন ${bnDigits(hrs)} ঘণ্টা`;
+  const line2 = `${bnDigits(mins)} মিনিট ${bnDigits(secs)} সেকেন্ড বাকি`;
+  return `${line1}<br>${line2}`;
 }
 
 function formatShortDHM(ms) {
@@ -514,58 +559,115 @@ function formatShortDHM(ms) {
 function renderExamCountdown() {
   const now = Date.now();
   const activeExams = examSchedule.filter(ex => now < new Date(ex.switchAfterTime).getTime());
-  const card = $('examCard');
-  if (!card) return;
+  const container = $('examDynamicBody');
+  if (!container) return;
   if (activeExams.length === 0) {
-    card.classList.add('hide');
+    container.innerHTML = '';
     return;
   }
-  card.classList.remove('hide');
-  $('examRemainingCount').textContent = `বাকি ${bnDigits(activeExams.length)}টি পরীক্ষা`;
 
   const nextEx = activeExams[0];
   const startMs = new Date(nextEx.startTime).getTime();
   const endMs = new Date(nextEx.switchAfterTime).getTime();
   const isOngoing = now >= startMs && now < endMs;
 
-  const timerLabel = isOngoing
-    ? `🔴 পরীক্ষা চলমান (দুপুর ২:৩০ পর্যন্ত • ${formatCountdownDHMS(endMs - now)})`
-    : `⏳ ${formatCountdownDHMS(startMs - now)}`;
+  const badgeText = isOngoing ? 'পরীক্ষা চলমান' : 'পরবর্তী পরীক্ষা';
+  const bigTimerHtml = isOngoing
+    ? `শেষ হতে বাকি<br>${formatCountdownTwoLines(endMs - now)}`
+    : formatCountdownTwoLines(startMs - now);
 
   let html = `
-    <div class="exam-next-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-        <strong style="font-size:13.5px">${isOngoing ? 'আজকের পরীক্ষা' : 'পরবর্তী পরীক্ষা'}: ${nextEx.dateLabel}</strong>
-        <span style="font-size:11px;color:var(--muted);font-weight:650">সময়: দুপুর ১:০০</span>
+    <section class="exam-header-card">
+      <div class="card-head" style="margin-bottom:6px">
+        <div class="card-title-row">
+          <div class="title-badge-icon">📅</div>
+          <b style="font-size:16.5px;line-height:1.25">প্রথম ইনকোর্স<br>পরীক্ষা-২০২৬</b>
+        </div>
+        <span class="exam-rem-pill">বাকি ${bnDigits(activeExams.length)}টি পরীক্ষা</span>
       </div>
-      <div class="exam-timer">${timerLabel}</div>
-      <div class="exam-sub-list">
-        ${nextEx.papers.map(p => `<div class="exam-sub-row"><strong>${p.code}</strong> — ${p.title}</div>`).join('')}
+      <p class="note" style="margin:4px 0 0">অর্থনীতি বিভাগ &nbsp;•&nbsp; ঢাকা কলেজ &nbsp;•&nbsp; সময়: দুপুর ১:০০ থেকে শুরু &nbsp;•&nbsp; কক্ষ নং-৩৯</p>
+    </section>
+
+    <section class="next-exam-featured">
+      <div class="floating-top-pill">⭐ ${badgeText}</div>
+      <div class="countdown-hero-row">
+        <div class="cal-orb" aria-hidden="true">
+          <div class="cal-orb-inner">
+            <div class="cal-orb-top"></div>
+            <div class="cal-orb-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="countdown-big-text">${bigTimerHtml}</div>
       </div>
-    </div>
+
+      <div class="exam-date-white-box">
+        <strong>${badgeText}: ${nextEx.dateLabel}</strong>
+        <span>🕒 সময়: দুপুর ১:০০ &nbsp;•&nbsp; কক্ষ নং-৩৯</span>
+      </div>
+
+      <div>
+        ${nextEx.papers.map(p => `
+          <div class="exam-paper-pill">
+            <div class="paper-left">
+              <span class="green-dot"></span>
+              <span class="paper-code">${p.code}</span>
+              <span class="paper-title">— ${p.title}</span>
+            </div>
+            <span class="chev">›</span>
+          </div>
+        `).join('')}
+      </div>
+    </section>
   `;
 
   if (activeExams.length > 1) {
-    html += `<div style="margin-top:8px"><span class="note" style="font-weight:700">পরবর্তী পরীক্ষাসমূহ:</span>`;
-    activeExams.slice(1).forEach(ex => {
-      const diffMs = new Date(ex.startTime).getTime() - now;
-      const shortLeft = formatShortDHM(diffMs);
-      const paperNames = ex.papers.map(p => `${p.code} (${p.title})`).join(' ও ');
-      html += `
-        <div class="exam-upcoming-item">
-          <div style="min-width:0;flex:1">
-            <div style="font-weight:750">${ex.dateLabel}</div>
-            <div style="color:var(--muted);font-size:11px;margin-top:2px">${paperNames}</div>
+    const nextAfter = activeExams[1];
+    const diffMs = new Date(nextAfter.startTime).getTime() - now;
+    const shortLeft = formatShortDHM(diffMs);
+    const paperNames = nextAfter.papers.map(p => `${p.code} (${p.title})`).join(' ও ');
+    html += `
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div class="title-badge-icon" style="border-radius:50%;background:#1e3a8a;color:#fff;font-size:13px">✓</div>
+            <b>পরবর্তী পরীক্ষাসমূহ:</b>
           </div>
-          <span style="flex:none;font-size:11px;font-weight:700;color:var(--exam-accent);background:var(--surface-2);padding:4px 8px;border-radius:8px">${shortLeft}</span>
+          <button type="button" class="pill-btn" id="openFullExamBtn">সব দেখুন →</button>
         </div>
-      `;
-    });
-    html += `</div>`;
+        <div class="upcoming-row">
+          <div class="upcoming-left">
+            <strong>${nextAfter.dateLabel}</strong>
+            <span>${paperNames}</span>
+          </div>
+          <span class="amber-time-pill">⏳ ${shortLeft}</span>
+        </div>
+      </section>
+    `;
   }
 
-  $('examDynamicBody').innerHTML = html;
+  container.innerHTML = html;
+  const openBtn = $('openFullExamBtn');
+  if (openBtn) openBtn.onclick = openFullExamModal;
 }
+
+function openFullExamModal() {
+  const now = Date.now();
+  const box = $('fullExamContainer');
+  box.innerHTML = examSchedule.map(ex => {
+    const done = now >= new Date(ex.switchAfterTime).getTime();
+    return `
+      <div class="routine-row" style="flex-direction:column;align-items:stretch;gap:6px;opacity:${done?'0.55':'1'}">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:13.5px;color:var(--navy)">${ex.dateLabel}</strong>
+          <span class="time-chip" style="font-size:10.5px">${done ? '✓ সম্পন্ন' : 'দুপুর ১:০০'}</span>
+        </div>
+        ${ex.papers.map(p => `<div class="routine-sub" style="font-size:12.5px"><b style="color:var(--accent)">${p.code}</b> — ${p.title}</div>`).join('')}
+      </div>
+    `;
+  }).join('');
+  $('fullExamModal').classList.remove('hide');
+}
+$('closeFullExam').onclick = () => $('fullExamModal').classList.add('hide');
 setInterval(renderExamCountdown, 1000);
 
 /* Class Routine Data Map */
@@ -603,13 +705,13 @@ const dayNamesBN = ["রবিবার", "সোমবার", "মঙ্গল
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme',t);
   $('themeToggle').textContent=t==='dark'?'☀️':'🌙';
-  $('metaTheme').setAttribute('content',t==='dark'?'#0b0f17':'#f8fafc');
+  $('metaTheme').setAttribute('content',t==='dark'?'#090e17':'#eef6fb');
   localStorage.setItem(K_THEME,t);
 }
 applyTheme(localStorage.getItem(K_THEME)||'light');
 $('themeToggle').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
-function status(t){$('syncStatus').textContent=t}
+function status(t){$('syncStatus').textContent='☁️ '+t}
 
 function getEffectiveMonthData(y,m){
   const k=key(y,m);
@@ -735,17 +837,16 @@ function renderRoutine(){
   tBox.innerHTML = '';
   
   if (classesToday.length === 0) {
-    tBox.innerHTML = '<p class="note">আজকে কোনো সাধারণ বা নিয়মিত ক্লাস নেই। আনন্দ করুন!</p>';
+    tBox.innerHTML = '<p class="note">আজকে কোনো নিয়মিত ক্লাস নেই।</p>';
   } else {
     classesToday.forEach((cl, index) => {
       const row = document.createElement('div');
-      row.className = 'routine-item';
-      const idxNum = bnDigits(index + 1);
+      row.className = 'routine-row';
       row.innerHTML = `
-        <div class="routine-time">${cl.time}</div>
-        <div class="routine-details">
-          <div class="routine-name">${idxNum}. ${cl.name}</div>
-          <div class="routine-info">${cl.info}</div>
+        <span class="time-chip">🕒 ${cl.time}</span>
+        <div class="routine-info-col">
+          <div class="routine-subj">${bnDigits(index + 1)}. ${cl.name}</div>
+          <div class="routine-sub">${cl.info}</div>
         </div>
       `;
       tBox.append(row);
@@ -757,8 +858,6 @@ function renderRoutine(){
   for (let dow = 0; dow <= 6; dow++) {
     const list = routineData[dow] || [];
     const daySec = document.createElement('div');
-    daySec.className = 'weekly-day-section';
-    
     let dayHead = document.createElement('div');
     dayHead.className = 'weekly-day-title';
     dayHead.textContent = dayNamesBN[dow];
@@ -773,14 +872,12 @@ function renderRoutine(){
     } else {
       list.forEach((cl, idx) => {
         const item = document.createElement('div');
-        item.className = 'routine-item';
-        item.style.padding = '10px 12px';
-        item.style.marginBottom = '6px';
+        item.className = 'routine-row';
         item.innerHTML = `
-          <div class="routine-time" style="width:78px; font-size:12px;">${cl.time}</div>
-          <div class="routine-details">
-            <div class="routine-name" style="font-size:13px;">${bnDigits(idx+1)}. ${cl.name}</div>
-            <div class="routine-info" style="font-size:11px;">${cl.info}</div>
+          <span class="time-chip" style="font-size:11px">🕒 ${cl.time}</span>
+          <div class="routine-info-col">
+            <div class="routine-subj" style="font-size:13px">${bnDigits(idx+1)}. ${cl.name}</div>
+            <div class="routine-sub" style="font-size:11px">${cl.info}</div>
           </div>
         `;
         daySec.append(item);
@@ -945,7 +1042,7 @@ $('downloadReportBtn').onclick=()=>{
   c.width=800;c.height=460;
   const ctx=c.getContext('2d');
   const grad=ctx.createLinearGradient(0,0,800,460);
-  grad.addColorStop(0,'#1e1b4b');grad.addColorStop(1,'#134e4a');
+  grad.addColorStop(0,'#172554');grad.addColorStop(1,'#14532d');
   ctx.fillStyle=grad;ctx.fillRect(0,0,800,460);
   ctx.fillStyle='#ffffff';ctx.font='bold 30px sans-serif';
   ctx.fillText('Class Attendance Report',45,65);
@@ -1009,8 +1106,17 @@ async function loadCloud(user){
   $('login').classList.add('hide');
   $('app').classList.remove('hide');
   $('logout').classList.remove('hide');
-  $('userName').textContent=(user.displayName||'লগআউট').split(' ')[0];
-  if(user.photoURL){$('avatar').src=user.photoURL;$('avatar').classList.remove('hide')}
+  const firstName=(user.displayName||'Taif').split(' ')[0];
+  $('userName').textContent=firstName;
+  $('avatarFallback').textContent=firstName.charAt(0).toUpperCase();
+  if(user.photoURL){
+    $('avatar').src=user.photoURL;
+    $('avatar').classList.remove('hide');
+    $('avatarFallback').classList.add('hide');
+  }else{
+    $('avatar').classList.add('hide');
+    $('avatarFallback').classList.remove('hide');
+  }
   status('লোড হচ্ছে…');
   try {
     localStorage.setItem('auth_uid_v4', user.uid);

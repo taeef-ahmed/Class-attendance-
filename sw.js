@@ -1,4 +1,4 @@
-const CACHE = 'taif-attendance-v6-bugfix';
+const CACHE = 'taif-attendance-v7-emerald';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
