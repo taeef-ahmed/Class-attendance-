@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" id="metaTheme" content="#e6f6f0">
+<meta name="theme-color" id="metaTheme" content="#e6f5f2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <title>Class Attendance — Taif Ahmed</title>
@@ -71,7 +71,7 @@ if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry'
   --h-bg:rgba(2,132,199,0.18);--h-fg:#38bdf8;--h-dot:#0ea5e9;--h-border:rgba(56,189,248,0.45);
   --accent:#34d399;
   --shadow:0 12px 30px rgba(0,0,0,0.4);
-  --wave-opacity:0.16;
+  --wave-opacity:0.18;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:background .25s,color .25s}
@@ -83,23 +83,29 @@ button{cursor:pointer}
 .fast-loading-user #login { display: none !important; }
 .fast-loading-user #app { display: block !important; }
 
-/* Background Mint-Blue Top & Bottom Waves */
-.bg-wave-top{position:fixed;top:0;left:0;right:0;height:230px;pointer-events:none;z-index:0;opacity:var(--wave-opacity)}
-.bg-wave-bottom{position:fixed;bottom:0;left:0;right:0;height:140px;pointer-events:none;z-index:0;opacity:var(--wave-opacity)}
+/* Exact Organic Multi-Layer SVG Shapes Behind Header & Under Routine */
+.top-organic-shapes{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;max-width:640px;height:285px;pointer-events:none;z-index:0;opacity:var(--wave-opacity);overflow:hidden}
+.routine-wave-band{position:relative;margin:-18px -13px 6px;padding:24px 13px 16px;overflow:hidden}
+.routine-bottom-shapes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:var(--wave-opacity)}
+.routine-wave-band > *{position:relative;z-index:1}
+
 header,main{position:relative;z-index:1}
 
 /* Header */
 .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:15px}
 .brand{display:flex;align-items:flex-start;gap:11px;min-width:0;flex:1}
-.app-icon{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#10b981 0%,#1d4ed8 100%);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(16,185,129,0.26)}
+.app-icon{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#10b981 0%,#1d4ed8 100%);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(16,185,129,0.28)}
 .brand-text{min-width:0;flex:1}
 .brand h1{font-size:20px;font-weight:800;color:var(--navy);margin:0;line-height:1.12;letter-spacing:-0.2px}
-.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:99px;background:var(--emerald-pill);color:#15803d;font-weight:800;margin-top:5px;white-space:nowrap;width:max-content;max-width:100%}
-[data-theme="dark"] .sync-pill{color:#4ade80}
-.brand p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.35}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:99px;background:rgba(220,252,231,0.92);color:#15803d;font-weight:800;margin-top:5px;white-space:nowrap;width:max-content;max-width:100%;box-shadow:0 2px 6px rgba(22,163,74,0.08)}
+[data-theme="dark"] .sync-pill{background:var(--emerald-pill);color:#4ade80}
+.brand p{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.35;font-weight:500}
+[data-theme="dark"] .brand p{color:var(--muted)}
 .actions{display:flex;align-items:center;gap:6px;flex:none;padding-top:3px}
-.icon-btn{width:37px;height:37px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--navy);display:grid;place-items:center;box-shadow:0 4px 12px rgba(19,33,76,0.06)}
-.avatar-btn{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--navy);font-size:12px;font-weight:750;box-shadow:0 4px 12px rgba(19,33,76,0.06)}
+.icon-btn{width:37px;height:37px;border-radius:50%;border:1px solid rgba(255,255,255,0.85);background:rgba(255,255,255,0.94);color:var(--navy);display:grid;place-items:center;box-shadow:0 6px 16px rgba(19,33,76,0.08);backdrop-filter:blur(6px)}
+[data-theme="dark"] .icon-btn{background:var(--surface);border-color:var(--border)}
+.avatar-btn{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;border:1px solid rgba(255,255,255,0.85);background:rgba(255,255,255,0.94);color:var(--navy);font-size:12px;font-weight:750;box-shadow:0 6px 16px rgba(19,33,76,0.08);backdrop-filter:blur(6px)}
+[data-theme="dark"] .avatar-btn{background:var(--surface);border-color:var(--border)}
 .avatar-btn img,.avatar-fallback{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .avatar-fallback{background:#ea580c;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
 
@@ -115,12 +121,12 @@ header,main{position:relative;z-index:1}
 [data-theme="dark"] .pill-btn{background:var(--surface-2);border-color:var(--border)}
 
 /* Exam Header Card */
-.exam-header-card{background:var(--surface);border:1px solid rgba(226,232,240,0.85);border-radius:22px;padding:15px 16px;margin-bottom:20px;box-shadow:var(--shadow)}
-[data-theme="dark"] .exam-header-card{border-color:var(--border)}
+.exam-header-card{background:rgba(255,255,255,0.96);border:1px solid rgba(226,232,240,0.9);border-radius:22px;padding:15px 16px;margin-bottom:20px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+[data-theme="dark"] .exam-header-card{background:var(--surface);border-color:var(--border)}
 .exam-rem-pill{font-size:12px;font-weight:800;padding:6px 13px;border-radius:99px;background:#e6f9ee;color:#15803d;border:1px solid #86efac;white-space:nowrap}
 [data-theme="dark"] .exam-rem-pill{background:var(--emerald-pill);color:#4ade80;border-color:rgba(74,222,128,0.35)}
 
-/* Featured Next Exam Green Box (Pixel-matched to Mockup) */
+/* Featured Next Exam Green Box */
 .next-exam-featured{position:relative;background:var(--emerald-card);border:2.5px solid var(--emerald-border);border-radius:26px;padding:24px 14px 15px;margin-bottom:14px;box-shadow:inset 0 0 24px rgba(22,163,74,0.12), 0 12px 26px rgba(22,163,74,0.13)}
 .floating-top-pill{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#22c55e 0%,#15803d 100%);color:#fff;font-size:12.5px;font-weight:800;padding:5px 18px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 5px 14px rgba(21,128,61,0.32)}
 .countdown-hero-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 14px}
@@ -241,8 +247,8 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 /* Telegram & Footer */
 .telegram-link{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:14px;background:#229ed9;color:#fff;text-decoration:none;font-size:13.5px;font-weight:750}
 .telegram-link svg{width:20px;height:20px;flex:none}
-.footer-tagline{text-align:center;padding:14px 10px 4px;font-size:13px;font-style:italic;font-weight:650;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:8px}
-.credit{text-align:center;padding:8px 10px 8px}
+.footer-tagline{text-align:center;padding:10px 10px 2px;font-size:13.5px;font-style:italic;font-weight:700;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:8px}
+.credit{text-align:center;padding:10px 10px 8px}
 .credit-box{display:inline-block;padding:10px 22px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
 .credit-label{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
 .credit-name{font:italic 800 17px Georgia,serif;color:var(--accent);margin-top:2px}
@@ -256,20 +262,26 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 </head>
 <body>
 
-<!-- Soft Mint-Blue Top & Bottom Wave SVG Backgrounds -->
-<svg class="bg-wave-top" viewBox="0 0 1440 320" preserveAspectRatio="none">
+<!-- Multi-Layer Organic Top Wave Shapes Behind Header, Buttons & Class Attendance Title -->
+<svg class="top-organic-shapes" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
   <defs>
-    <linearGradient id="topWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.7"/>
-      <stop offset="55%" stop-color="#d1fae5" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.65"/>
+    <linearGradient id="topMintRibbon" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ccfbf1" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="topRightBlob" x1="20%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.65"/>
+      <stop offset="65%" stop-color="#99f6e4" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.85"/>
     </linearGradient>
   </defs>
-  <path fill="url(#topWaveGrad)" d="M0,0 L1440,0 L1440,220 C1180,290 880,150 560,210 C320,255 140,190 0,230 Z"></path>
-</svg>
-
-<svg class="bg-wave-bottom" viewBox="0 0 1440 200" preserveAspectRatio="none">
-  <path fill="#bbf7d0" fill-opacity="0.55" d="M0,120 C360,40 720,170 1080,90 C1260,50 1380,80 1440,100 L1440,200 L0,200 Z"></path>
+  <!-- Outer Soft Blue-Mint Sweep -->
+  <path fill="url(#topMintRibbon)" d="M0,0 L600,0 L600,255 C490,235 415,175 295,188 C185,200 95,245 0,220 Z"/>
+  <!-- Flowing Organic Shape Behind Dark Mode, Settings, Profile & Class Attendance -->
+  <path fill="url(#topRightBlob)" d="M235,0 L600,0 L600,205 C530,225 455,155 375,148 C295,142 230,185 130,175 C65,168 25,145 0,130 L0,60 C75,85 165,45 235,0 Z"/>
+  <!-- Subtle White/Light Wave Highlight Under Header Buttons -->
+  <path fill="#ffffff" fill-opacity="0.48" d="M290,72 C375,42 485,38 600,78 L600,135 C495,95 385,95 280,122 C185,146 95,138 0,108 L0,78 C95,105 195,105 290,72 Z"/>
 </svg>
 
 <!-- Login Screen -->
@@ -316,22 +328,48 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 </header>
 
 <main id="app" class="hide">
-  <!-- Dynamic Exam Section (Matches Mockup Pixel-for-Pixel) -->
+  <!-- Dynamic Exam Section -->
   <div id="examDynamicBody"></div>
 
-  <!-- Today's Class Routine Card -->
-  <section class="card" id="routineCard">
-    <div class="card-head">
-      <div class="card-title-row">
-        <div class="cal-icon-box">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/><circle cx="8" cy="18" r="1" fill="currentColor"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+  <!-- Today's Class Routine + Flowing Double-Layer Wave Shape Underneath -->
+  <div class="routine-wave-band">
+    <svg class="routine-bottom-shapes" viewBox="0 0 600 280" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="bottomMintWave1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.72"/>
+          <stop offset="50%" stop-color="#d1fae5" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#99f6e4" stop-opacity="0.78"/>
+        </linearGradient>
+        <linearGradient id="bottomMintWave2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.52"/>
+          <stop offset="60%" stop-color="#bbf7d0" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.45"/>
+        </linearGradient>
+      </defs>
+      <!-- Upper Mint Wave Sweeping Around Routine Card -->
+      <path fill="url(#bottomMintWave1)" d="M0,120 C120,175 260,195 410,165 C500,148 560,120 600,105 L600,280 L0,280 Z"/>
+      <!-- Secondary Ribbon Wave Behind "Study Smart • Be Successful" -->
+      <path fill="url(#bottomMintWave2)" d="M0,178 C155,140 285,225 445,195 C515,182 565,160 600,150 L600,265 C480,235 330,270 185,248 C95,235 35,245 0,255 Z"/>
+    </svg>
+
+    <section class="card" id="routineCard" style="margin-bottom:10px">
+      <div class="card-head">
+        <div class="card-title-row">
+          <div class="cal-icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/><circle cx="8" cy="18" r="1" fill="currentColor"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+          </div>
+          <b id="routineTitle">আজকের রুটিন (বৃহস্পতিবার)</b>
         </div>
-        <b id="routineTitle">আজকের রুটিন (বৃহস্পতিবার)</b>
+        <button class="pill-btn" id="fullRoutineBtn">পূর্ণ রুটিন →</button>
       </div>
-      <button class="pill-btn" id="fullRoutineBtn">পূর্ণ রুটিন →</button>
+      <div id="todayRoutineBox"></div>
+    </section>
+
+    <div class="footer-tagline">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#1e3a8a"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 14.27L5 13.45V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.55l-7 3.82z"/></svg>
+      <span>Study Smart &nbsp;•&nbsp; Be Successful</span>
     </div>
-    <div id="todayRoutineBox"></div>
-  </section>
+  </div>
 
   <!-- Hero Attendance Summary Card -->
   <section class="hero" id="heroCard">
@@ -429,10 +467,6 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
     </a>
   </section>
 
-  <div class="footer-tagline">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="#1e3a8a"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 14.27L5 13.45V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.55l-7 3.82z"/></svg>
-    <span>Study Smart &nbsp;•&nbsp; Be Successful</span>
-  </div>
   <footer class="credit">
     <div class="credit-box">
       <div class="credit-label">Developed by</div>
@@ -773,7 +807,7 @@ function applyTheme(t){
   $('themeToggle').innerHTML = t==='dark'
     ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
     : `<svg width="18" height="18" viewBox="0 0 24 24" fill="#facc15"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
-  $('metaTheme').setAttribute('content',t==='dark'?'#090e17':'#e6f6f0');
+  $('metaTheme').setAttribute('content',t==='dark'?'#090e17':'#e6f5f2');
   localStorage.setItem(K_THEME,t);
 }
 applyTheme(localStorage.getItem(K_THEME)||'light');
