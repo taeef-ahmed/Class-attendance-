@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" id="metaTheme" content="#e6f5f2">
+<meta name="theme-color" id="metaTheme" content="#e7f1ff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <title>Class Attendance — Taif Ahmed</title>
@@ -14,22 +14,20 @@ if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry'
 </script>
 <style>
 :root{
-  --bg:#f2f6fb;
-  --surface:#ffffff;
+  --bg:#edf5ff;
+  --surface:rgba(255,255,255,0.94);
   --surface-2:#f1f5fb;
-  --border:#e2e8f0;
-  --navy:#13214c;
-  --indigo:#4f46e5;
+  --border:#dce6f7;
+  --navy:#111b59;
+  --indigo:#3546a7;
   --indigo-soft:#eef2ff;
-  --text:#0f172a;
-  --muted:#64748b;
-  --emerald:#16a34a;
-  --emerald-dark:#065f46;
-  --emerald-pill:#dcfce7;
-  --emerald-card:linear-gradient(180deg,#e4f8ed 0%,#d7f3e4 100%);
-  --emerald-border:#16a34a;
-  --amber-soft:#fde8ce;
-  --amber-fg:#b45309;
+  --text:#111b59;
+  --muted:#68789d;
+  --emerald:#079b58;
+  --emerald-dark:#005c36;
+  --emerald-pill:linear-gradient(90deg,#c8ffd9,#b6f8c8);
+  --amber-soft:#ffead8;
+  --amber-fg:#a94a0b;
   --hero-bg:linear-gradient(135deg,#13214c 0%,#0f5132 100%);
   --hero-text:#ffffff;
   --ring-track:rgba(255,255,255,0.18);
@@ -39,27 +37,24 @@ if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry'
   --p-bg:#dcfce7;--p-fg:#15803d;--p-dot:#16a34a;--p-border:#bbf7d0;
   --a-bg:#fee2e2;--a-fg:#b91c1c;--a-dot:#dc2626;--a-border:#fecaca;
   --h-bg:#e0f2fe;--h-fg:#0369a1;--h-dot:#0284c7;--h-border:#bae6fd;
-  --accent:#16a34a;
-  --shadow:0 10px 26px rgba(19,33,76,0.06);
-  --wave-opacity:1;
+  --accent:#079b58;
+  --shadow:0 8px 20px rgba(37,61,119,0.09);
 }
 [data-theme="dark"]{
-  --bg:#090e17;
-  --surface:#121a29;
-  --surface-2:#192336;
-  --border:#25334d;
-  --navy:#f8fafc;
+  --bg:#0d1729;
+  --surface:rgba(25,38,61,0.95);
+  --surface-2:#1a2a45;
+  --border:#344764;
+  --navy:#f0f4ff;
   --indigo:#818cf8;
   --indigo-soft:rgba(99,102,241,0.18);
-  --text:#f1f5f9;
-  --muted:#94a3b8;
+  --text:#edf3ff;
+  --muted:#a8b6d0;
   --emerald:#22c55e;
-  --emerald-dark:#ecfdf5;
-  --emerald-pill:rgba(34,197,94,0.18);
-  --emerald-card:linear-gradient(180deg,#0f2922 0%,#122830 100%);
-  --emerald-border:#22c55e;
-  --amber-soft:rgba(245,158,11,0.18);
-  --amber-fg:#fbbf24;
+  --emerald-dark:#b7f5d0;
+  --emerald-pill:#174b35;
+  --amber-soft:#4a3023;
+  --amber-fg:#ffc18f;
   --hero-bg:linear-gradient(135deg,#131c31 0%,#102a27 100%);
   --hero-text:#f8fafc;
   --ring-track:rgba(255,255,255,0.12);
@@ -70,12 +65,26 @@ if (localStorage.getItem('auth_uid_v4') && !location.hash.includes('login_retry'
   --a-bg:rgba(220,38,38,0.18);--a-fg:#f87171;--a-dot:#ef4444;--a-border:rgba(248,113,113,0.45);
   --h-bg:rgba(2,132,199,0.18);--h-fg:#38bdf8;--h-dot:#0ea5e9;--h-border:rgba(56,189,248,0.45);
   --accent:#34d399;
-  --shadow:0 12px 30px rgba(0,0,0,0.4);
-  --wave-opacity:0.18;
+  --shadow:0 10px 26px rgba(0,0,0,0.38);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:background .25s,color .25s}
-body{position:relative;padding:16px 13px 34px;max-width:560px;margin:auto;min-height:100vh}
+html,body{
+  margin:0;width:100%;max-width:100%;overflow-x:hidden;
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif;
+  background:
+    radial-gradient(ellipse 500px 270px at 8% 0%,rgba(205,230,255,.78),transparent 72%),
+    radial-gradient(ellipse 430px 260px at 100% 6%,rgba(180,246,218,.62),transparent 70%),
+    linear-gradient(145deg,#edf5ff 0%,#f8fbff 52%,#edf9f5 100%);
+  transition:background .25s,color .25s;
+}
+[data-theme="dark"] body{
+  background:
+    radial-gradient(ellipse 500px 270px at 8% 0%,rgba(26,55,88,.58),transparent 72%),
+    radial-gradient(ellipse 430px 260px at 100% 6%,rgba(20,76,58,.48),transparent 70%),
+    linear-gradient(145deg,#0d1729 0%,#142039 52%,#102b27 100%);
+}
+body{padding:0 12px 28px;max-width:480px;margin:auto;min-height:100vh}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hide{display:none!important}
@@ -83,245 +92,307 @@ button{cursor:pointer}
 .fast-loading-user #login { display: none !important; }
 .fast-loading-user #app { display: block !important; }
 
-/* Exact Organic Multi-Layer SVG Shapes Behind Header & Under Routine */
-.top-organic-shapes{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;max-width:640px;height:285px;pointer-events:none;z-index:0;opacity:var(--wave-opacity);overflow:hidden}
-.routine-wave-band{position:relative;margin:-18px -13px 6px;padding:24px 13px 16px;overflow:hidden}
-.routine-bottom-shapes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:var(--wave-opacity)}
-.routine-wave-band > *{position:relative;z-index:1}
+/* Top Organic Wave Scene (Exact Reference Background + Compact Proportions) */
+.top-scene{
+  position:relative;isolation:isolate;
+  margin:0 -12px 12px;padding:16px 13px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.top-scene:before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse 57% 82% at 100% 0%,rgba(153,241,205,.88) 0 46%,transparent 47%),
+    radial-gradient(ellipse 62% 90% at -4% 100%,rgba(164,244,212,.82) 0 43%,transparent 44%),
+    radial-gradient(ellipse 78% 100% at 50% -45%,rgba(210,230,255,.95) 0 68%,transparent 69%),
+    linear-gradient(115deg,#e7f1ff 0%,#f9fcff 56%,#eafff5 100%);
+  border-radius:0 0 48% 35% / 0 0 15% 18%;
+}
+.top-scene:after{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 54% 25% at 55% 9%,rgba(255,255,255,.7),transparent 80%),
+    linear-gradient(135deg,transparent 20%,rgba(255,255,255,.23) 20.2%,transparent 20.8%);
+}
+[data-theme="dark"] .top-scene:before{
+  background:
+    radial-gradient(ellipse 57% 82% at 100% 0%,rgba(29,93,70,.78) 0 46%,transparent 47%),
+    radial-gradient(ellipse 62% 90% at -4% 100%,rgba(25,84,66,.72) 0 43%,transparent 44%),
+    radial-gradient(ellipse 78% 100% at 50% -45%,rgba(34,54,86,.95) 0 68%,transparent 69%),
+    linear-gradient(115deg,#14223a,#1a2942 56%,#12352d);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.app-icon{
+  flex:0 0 48px;width:48px;height:48px;border-radius:15px;
+  display:grid;place-items:center;color:#fff;font-size:28px;font-weight:800;
+  background:linear-gradient(145deg,#10d18a 0%,#078e83 42%,#293c99 100%);
+  box-shadow:0 7px 16px rgba(19,110,112,.25),inset 0 1px 2px #ffffff70;
+}
+.brand-copy{min-width:0;flex:1}
+.brand-copy h1{font:800 18.5px/1.08 Arial,sans-serif;letter-spacing:-.4px;margin:0 0 4px;color:var(--navy)}
+.sync-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:30px;
+  color:#08783e;background:var(--emerald-pill);
+  font-size:10.5px;font-weight:800;white-space:nowrap;
+}
+[data-theme="dark"] .sync-pill{color:#b5f5ce}
+.brand-copy p{font-size:11px;line-height:1.25;color:var(--muted);margin:4px 0 0;font-weight:600}
+.header-actions{display:flex;align-items:center;gap:5px;flex:none}
+.icon-btn,.profile{
+  border:1px solid #e0e8f5;background:rgba(255,255,255,.9);
+  box-shadow:0 4px 10px rgba(39,61,116,.1);color:#263b82;
+}
+[data-theme="dark"] .icon-btn,[data-theme="dark"] .profile{background:rgba(25,38,61,.94);border-color:#354764;color:#edf3ff}
+.icon-btn{width:34px;height:34px;border-radius:50%;font-size:15px;display:grid;place-items:center;padding:0}
+.profile{height:34px;border-radius:30px;padding:0 9px 0 4px;display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800}
+.avatar-img,.avatar{width:25px;height:25px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#f15b2b;color:#fff;font-size:12px;font-weight:700}
 
-header,main{position:relative;z-index:1}
+/* Cards (Compact Sizing) */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:13px 14px;margin-bottom:13px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.card-head b{font-size:14.5px;color:var(--navy);font-weight:800}
+.note{font-size:11.5px;color:var(--muted);line-height:1.45;margin:3px 0}
+.soft-button{border:1px solid #dce6fa;border-radius:30px;padding:5px 11px;background:#eaf0ff;color:#17265e;font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 7px #344e7d12}
+[data-theme="dark"] .soft-button{background:#293b62;border-color:#40547b;color:#edf3ff}
 
-/* Header */
-.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:15px}
-.brand{display:flex;align-items:flex-start;gap:11px;min-width:0;flex:1}
-.app-icon{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#10b981 0%,#1d4ed8 100%);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(16,185,129,0.28)}
-.brand-text{min-width:0;flex:1}
-.brand h1{font-size:20px;font-weight:800;color:var(--navy);margin:0;line-height:1.12;letter-spacing:-0.2px}
-.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:99px;background:rgba(220,252,231,0.92);color:#15803d;font-weight:800;margin-top:5px;white-space:nowrap;width:max-content;max-width:100%;box-shadow:0 2px 6px rgba(22,163,74,0.08)}
-[data-theme="dark"] .sync-pill{background:var(--emerald-pill);color:#4ade80}
-.brand p{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.35;font-weight:500}
-[data-theme="dark"] .brand p{color:var(--muted)}
-.actions{display:flex;align-items:center;gap:6px;flex:none;padding-top:3px}
-.icon-btn{width:37px;height:37px;border-radius:50%;border:1px solid rgba(255,255,255,0.85);background:rgba(255,255,255,0.94);color:var(--navy);display:grid;place-items:center;box-shadow:0 6px 16px rgba(19,33,76,0.08);backdrop-filter:blur(6px)}
-[data-theme="dark"] .icon-btn{background:var(--surface);border-color:var(--border)}
-.avatar-btn{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;border:1px solid rgba(255,255,255,0.85);background:rgba(255,255,255,0.94);color:var(--navy);font-size:12px;font-weight:750;box-shadow:0 6px 16px rgba(19,33,76,0.08);backdrop-filter:blur(6px)}
-[data-theme="dark"] .avatar-btn{background:var(--surface);border-color:var(--border)}
-.avatar-btn img,.avatar-fallback{width:28px;height:28px;border-radius:50%;object-fit:cover}
-.avatar-fallback{background:#ea580c;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+/* Exam Overview Card */
+.exam-overview{padding:13px 14px 12px;margin-bottom:18px}
+.overview-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.overview-title{display:flex;align-items:center;gap:9px;font-size:15.5px;line-height:1.2;font-weight:850;color:var(--navy)}
+.calendar-small{width:32px;height:34px;flex:0 0 32px;filter:drop-shadow(0 3px 3px rgba(39,53,133,.18))}
+.exam-total{padding:5px 11px;border:1.5px solid #a7edca;border-radius:30px;background:#e5fff1;color:#075f39;font-size:11.5px;font-weight:800;white-space:nowrap}
+[data-theme="dark"] .exam-total{background:#173d30;border-color:#28694b;color:#b7f5d0}
+.overview-meta{margin:8px 0 0;color:var(--muted);font-size:11.5px;line-height:1.45;font-weight:600}
 
-/* Cards */
-.card{background:var(--surface);border:1px solid rgba(226,232,240,0.85);border-radius:22px;padding:15px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
-[data-theme="dark"] .card{border-color:var(--border)}
-.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.card-title-row{display:flex;align-items:center;gap:9px;min-width:0}
-.cal-icon-box{width:30px;height:30px;border-radius:9px;background:var(--indigo-soft);color:var(--indigo);display:grid;place-items:center;flex:none}
-.card-head b{font-size:15.5px;color:var(--navy);font-weight:800}
-.note{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0}
-.pill-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;border:1px solid #dbe4f0;background:#eef3fa;color:var(--navy);font-size:11.5px;font-weight:750;white-space:nowrap}
-[data-theme="dark"] .pill-btn{background:var(--surface-2);border-color:var(--border)}
+/* Featured Next Exam Green Box (Compact Reference Style) */
+.next-exam{
+  position:relative;margin:0 0 13px;padding:24px 13px 12px;
+  border:2.5px solid #079e56;border-radius:22px;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(255,255,255,.64),transparent 42%),
+    radial-gradient(ellipse at 90% 85%,rgba(143,246,194,.25),transparent 45%),
+    repeating-linear-gradient(135deg,rgba(0,155,82,.025) 0 2px,transparent 2px 10px),
+    linear-gradient(135deg,#d9ffeb 0%,#f1fff8 55%,#d9fbea 100%);
+  box-shadow:0 8px 18px rgba(5,146,78,.15),inset 0 0 0 4px rgba(255,255,255,.28);
+}
+[data-theme="dark"] .next-exam{
+  background:radial-gradient(ellipse at 12% 12%,#244c3c,transparent 42%),linear-gradient(135deg,#153b2e,#1b3b31);
+  border-color:#16a968;
+}
+.next-label{
+  position:absolute;left:50%;top:-14px;transform:translateX(-50%);
+  height:30px;padding:0 16px;border-radius:30px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  color:#fff;font-size:12.5px;font-weight:850;white-space:nowrap;
+  background:
+    radial-gradient(circle at 17% 30%,rgba(255,255,255,.22) 0 1px,transparent 2px),
+    radial-gradient(circle at 76% 65%,rgba(255,255,255,.17) 0 1px,transparent 2px),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.075) 0 2px,transparent 2px 8px),
+    linear-gradient(100deg,#079b54,#08c879 55%,#078f52);
+  background-size:19px 19px,23px 23px,auto,auto;
+  box-shadow:0 4px 10px rgba(0,119,65,.25),inset 0 1px 0 #ffffff65;
+}
+.next-label:after{content:"";position:absolute;inset:2px;border:1px solid #ffffff55;border-radius:26px;pointer-events:none}
+.next-label .star{font-size:14px;text-shadow:0 1px 2px #00633b66}
+.countdown-row{display:flex;align-items:center;gap:12px;margin:2px 0 10px}
+.calendar-emblem{
+  width:54px;height:54px;flex:0 0 54px;border-radius:50%;position:relative;
+  display:grid;place-items:center;background:linear-gradient(145deg,#00cb7b,#008c58);
+  box-shadow:0 5px 12px rgba(0,155,91,.2);
+}
+.calendar-emblem:before{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
+  background:repeating-conic-gradient(from -7deg,transparent 0deg 18deg,#08a968 18deg 20deg,transparent 20deg 45deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 59%,#000 61% 66%,transparent 68%);
+  mask:radial-gradient(circle,transparent 0 59%,#000 61% 66%,transparent 68%);
+}
+.calendar-large{width:38px;height:38px;position:relative;z-index:1;filter:drop-shadow(0 2px 2px #064e8a35)}
+.countdown{flex:1;text-align:center;color:var(--emerald-dark);font-size:19px;line-height:1.25;font-weight:900;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.next-date{
+  background:rgba(255,255,255,.95);border:1px solid #e1eafa;border-radius:99px;
+  box-shadow:0 4px 10px rgba(33,68,101,.09);text-align:center;
+  padding:7px 10px;font-size:13px;line-height:1.35;font-weight:850;color:var(--navy);
+}
+[data-theme="dark"] .next-date{background:#1c3040;border-color:#365749;color:#edf3ff}
+.next-time{color:#4770b8;font-size:12px;font-weight:750}
+[data-theme="dark"] .next-time{color:#a9c5ff}
+.subject-list{display:grid;gap:6px;margin-top:10px}
+.subject-item{
+  padding:7px 11px;border-radius:14px;display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.88);border:1px solid #d6e9e2;font-size:12.5px;font-weight:700;color:var(--navy);
+}
+[data-theme="dark"] .subject-item{background:#1c3040;border-color:#365749;color:#edf3ff}
+.subject-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#08b85b}
+.subject-code{color:#00683d;font-weight:850;white-space:nowrap}
+[data-theme="dark"] .subject-code{color:#a8efc2}
+.subject-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.subject-arrow{margin-left:auto;color:#435b9a;font-size:16px;line-height:1;flex:none}
 
-/* Exam Header Card */
-.exam-header-card{background:rgba(255,255,255,0.96);border:1px solid rgba(226,232,240,0.9);border-radius:22px;padding:15px 16px;margin-bottom:20px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
-[data-theme="dark"] .exam-header-card{background:var(--surface);border-color:var(--border)}
-.exam-rem-pill{font-size:12px;font-weight:800;padding:6px 13px;border-radius:99px;background:#e6f9ee;color:#15803d;border:1px solid #86efac;white-space:nowrap}
-[data-theme="dark"] .exam-rem-pill{background:var(--emerald-pill);color:#4ade80;border-color:rgba(74,222,128,0.35)}
-
-/* Featured Next Exam Green Box */
-.next-exam-featured{position:relative;background:var(--emerald-card);border:2.5px solid var(--emerald-border);border-radius:26px;padding:24px 14px 15px;margin-bottom:14px;box-shadow:inset 0 0 24px rgba(22,163,74,0.12), 0 12px 26px rgba(22,163,74,0.13)}
-.floating-top-pill{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#22c55e 0%,#15803d 100%);color:#fff;font-size:12.5px;font-weight:800;padding:5px 18px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 5px 14px rgba(21,128,61,0.32)}
-.countdown-hero-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 14px}
-.sparkle-orb-wrap{position:relative;width:62px;height:62px;display:grid;place-items:center;flex:none}
-.countdown-big-text{font-size:21.5px;font-weight:850;color:var(--emerald-dark);line-height:1.25;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-0.2px}
-.exam-date-white-box{background:var(--surface);border-radius:999px;padding:10px 18px;text-align:center;margin-bottom:12px;box-shadow:0 4px 12px rgba(19,33,76,0.06)}
-.exam-date-white-box strong{display:block;font-size:14px;color:var(--navy);font-weight:800}
-.exam-date-white-box span{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;color:#475569;font-weight:650;margin-top:2px}
-[data-theme="dark"] .exam-date-white-box span{color:var(--muted)}
-.exam-paper-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border-radius:14px;padding:10px 13px;margin-bottom:7px;font-size:13px;box-shadow:0 3px 10px rgba(19,33,76,0.04)}
-.exam-paper-pill:last-child{margin-bottom:0}
-.paper-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-.green-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:none}
-.paper-code{color:#15803d;font-weight:800;white-space:nowrap}
-[data-theme="dark"] .paper-code{color:#4ade80}
-.paper-title{color:var(--navy);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chev{color:#64748b;font-size:16px;font-weight:700;flex:none;line-height:1}
-
-/* Upcoming Exams Card */
-.upcoming-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px}
+/* Upcoming Exams Card (Compact) */
+.upcoming{padding:12px 14px;margin-bottom:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.section-title{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:850;color:var(--navy)}
+.check-badge{width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;background:linear-gradient(145deg,#4d56c6,#25358e);box-shadow:0 3px 7px #283b9235}
+.upcoming-body{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .upcoming-left{min-width:0;flex:1}
-.upcoming-left strong{display:block;font-size:14px;color:var(--navy);font-weight:800}
-.upcoming-left span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
-.amber-time-pill{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--amber-soft);color:var(--amber-fg);font-size:11.5px;font-weight:800;padding:9px 11px;border-radius:13px;white-space:nowrap}
+.upcoming-date{font-size:13px;font-weight:850;margin-bottom:2px;color:var(--navy)}
+.upcoming-sub{font-size:11.5px;color:var(--muted);line-height:1.35;font-weight:600}
+.remaining{flex:none;border-radius:12px;background:var(--amber-soft);color:var(--amber-fg);padding:7px 9px;font-size:11px;font-weight:800;white-space:nowrap}
 
-/* Today's Routine Rows */
-.routine-row{display:flex;align-items:center;gap:11px;padding:9px 11px;background:var(--surface-2);border-radius:14px;margin-bottom:8px}
-.routine-row:last-child{margin-bottom:0}
-.time-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);padding:6px 10px;border-radius:99px;font-size:11.5px;font-weight:800;color:var(--navy);white-space:nowrap;flex:none}
-.routine-dot{width:4px;height:4px;border-radius:50%;background:#94a3b8;flex:none}
-.routine-info-col{min-width:0;flex:1}
-.routine-subj{font-size:13.5px;font-weight:800;color:var(--navy)}
-.routine-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
-.weekly-day-title{display:inline-block;font-size:11.5px;font-weight:750;background:var(--emerald-pill);color:#15803d;padding:4px 10px;border-radius:99px;margin:12px 0 8px}
+/* Today's Routine Card (Compact) */
+.routine{padding:12px 14px}
+.routine-row{display:flex;align-items:center;gap:9px;padding:7px 9px;margin-top:7px;border-radius:14px;background:linear-gradient(100deg,#edf3ff,#f5f8ff);border:1px solid #e1eafa}
+[data-theme="dark"] .routine-row{background:#1a2a45;border-color:#344764}
+.time-pill{flex:none;border-radius:99px;padding:5px 9px;background:#e5edff;color:var(--navy);text-align:center;font-size:11px;font-weight:800;white-space:nowrap}
+[data-theme="dark"] .time-pill{background:#293b62;color:#edf3ff}
+.routine-info{min-width:0;flex:1}
+.course{font:800 13px/1.2 Arial,sans-serif;color:var(--navy)}
+.teacher{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.3}
+.weekly-day-title{display:inline-block;font-size:11.5px;font-weight:750;background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:99px;margin:10px 0 6px}
 
 /* Hero Attendance Summary Card */
-.hero{background:var(--hero-bg);color:var(--hero-text);border-radius:22px;padding:18px 16px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--glass-border)}
-.hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.hero-title{font-size:13px;font-weight:700;opacity:.92}
-.target-badge{font-size:11px;padding:4px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-border);font-weight:700}
-.hero-grid{display:grid;grid-template-columns:122px 1fr;gap:14px;align-items:center}
-.ring-wrap{position:relative;width:116px;height:116px;margin:auto;display:grid;place-items:center}
-.ring-wrap svg{width:116px;height:116px;transform:rotate(-90deg)}
+.hero{background:var(--hero-bg);color:var(--hero-text);border-radius:20px;padding:15px 14px;margin-bottom:13px;box-shadow:var(--shadow);border:1px solid var(--glass-border)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hero-title{font-size:12.5px;font-weight:700;opacity:.92}
+.target-badge{font-size:10.5px;padding:3px 9px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-border);font-weight:700}
+.hero-grid{display:grid;grid-template-columns:108px 1fr;gap:12px;align-items:center}
+.ring-wrap{position:relative;width:104px;height:104px;margin:auto;display:grid;place-items:center}
+.ring-wrap svg{width:104px;height:104px;transform:rotate(-90deg)}
 .ring-track{fill:none;stroke:var(--ring-track);stroke-width:10}
 .ring-progress{fill:none;stroke:var(--ring-fill);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .45s ease}
 .ring-center{position:absolute;text-align:center}
-.ring-center b{display:block;font-size:22px;line-height:1.1}
-.ring-center span{font-size:10px;opacity:.85}
-.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.mini-box{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:9px 6px;text-align:center}
-.mini-box span{display:block;font-size:11px;opacity:.88;margin-bottom:3px}
-.mini-box b{font-size:20px;display:block}
-.goal-advice{margin-top:11px;padding:9px 11px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-border);font-size:12px;line-height:1.45}
+.ring-center b{display:block;font-size:20px;line-height:1.1}
+.ring-center span{font-size:9.5px;opacity:.85}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mini-box{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:8px 5px;text-align:center}
+.mini-box span{display:block;font-size:10.5px;opacity:.88;margin-bottom:2px}
+.mini-box b{font-size:18px;display:block}
+.goal-advice{margin-top:9px;padding:8px 10px;border-radius:11px;background:var(--glass);border:1px solid var(--glass-border);font-size:11.5px;line-height:1.4}
 
 /* Quick Mark Today */
-.quick-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.qbtn{border:1px solid var(--border);border-radius:12px;padding:10px 6px;font-size:12.5px;font-weight:750;background:var(--surface-2);color:var(--text);transition:transform .1s}
+.quick-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+.qbtn{border:1px solid var(--border);border-radius:11px;padding:9px 5px;font-size:12px;font-weight:750;background:var(--surface-2);color:var(--text);transition:transform .1s}
 .qbtn:active{transform:scale(.97)}
 .qbtn.active-p{background:var(--p-bg);color:var(--p-fg);border-color:var(--p-border)}
 .qbtn.active-a{background:var(--a-bg);color:var(--a-fg);border-color:var(--a-border)}
 .qbtn.active-h{background:var(--h-bg);color:var(--h-fg);border-color:var(--h-border)}
 
 /* Calendar */
-.monthbar{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:8px;margin-bottom:12px}
-.monthbar strong{text-align:center;font-size:16px;color:var(--navy)}
-.nav-btn{height:36px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:18px;font-weight:700}
-.week,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;width:100%}
-.week div{text-align:center;font-size:11.5px;color:var(--muted);font-weight:700;padding:4px 0}
-.day{position:relative;width:100%;min-height:50px;padding:4px 2px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .08s}
+.monthbar{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:8px;margin-bottom:10px}
+.monthbar strong{text-align:center;font-size:15px;color:var(--navy)}
+.nav-btn{height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:17px;font-weight:700}
+.week,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%}
+.week div{text-align:center;font-size:11px;color:var(--muted);font-weight:700;padding:3px 0}
+.day{position:relative;width:100%;min-height:46px;padding:3px 2px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .08s}
 .day:active{transform:scale(.95)}
 .day.today{box-shadow:0 0 0 2px var(--accent)}
-.day b{font-size:14px;display:flex;align-items:center;gap:3px}
-.day small{font-size:9px;font-weight:750;white-space:nowrap}
-.day .sdot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.day b{font-size:13px;display:flex;align-items:center;gap:2px}
+.day small{font-size:8.5px;font-weight:750;white-space:nowrap}
+.day .sdot{width:5px;height:5px;border-radius:50%;display:inline-block}
 .day.p{background:var(--p-bg);color:var(--p-fg);border-color:var(--p-border)}
 .day.p .sdot{background:var(--p-dot)}
 .day.a{background:var(--a-bg);color:var(--a-fg);border-color:var(--a-border)}
 .day.a .sdot{background:var(--a-dot)}
 .day.h{background:var(--h-bg);color:var(--h-fg);border-color:var(--h-border)}
 .day.h .sdot{background:var(--h-dot)}
-.note-pin{position:absolute;top:3px;right:4px;font-size:9px;line-height:1}
-.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:11.5px;color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
+.note-pin{position:absolute;top:2px;right:3px;font-size:8.5px;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px;font-size:11px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
 
 /* Range & Stats */
-.range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-label{display:block;font-size:11.5px;font-weight:650;color:var(--muted);margin-bottom:4px}
-input[type="month"],input[type="number"],input[type="time"],input[type="text"]{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2);color:var(--text);font-size:13.5px}
-.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.stat{background:var(--surface-2);border:1px solid var(--border);padding:9px 6px;border-radius:12px;text-align:center}
-.stat b{font-size:18px;display:block}
-.stat span{font-size:10.5px;color:var(--muted)}
-.btn{border:1px solid var(--border);border-radius:11px;padding:9px 12px;background:var(--surface-2);color:var(--text);font-size:12.5px;font-weight:700}
-.btn.primary{background:#16a34a;color:#fff;border-color:#16a34a}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+label{display:block;font-size:11px;font-weight:650;color:var(--muted);margin-bottom:3px}
+input[type="month"],input[type="number"],input[type="time"],input[type="text"]{width:100%;padding:8px 9px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font-size:13px}
+.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px}
+.stat{background:var(--surface-2);border:1px solid var(--border);padding:8px 5px;border-radius:11px;text-align:center}
+.stat b{font-size:16px;display:block}
+.stat span{font-size:10px;color:var(--muted)}
+.btn{border:1px solid var(--border);border-radius:10px;padding:8px 11px;background:var(--surface-2);color:var(--text);font-size:12px;font-weight:700}
+.btn.primary{background:#079b58;color:#fff;border-color:#079b58}
 
 /* Weekend Pills */
 .wk-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.wk-pill{padding:6px 10px;border-radius:99px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;font-weight:650}
+.wk-pill{padding:5px 9px;border-radius:99px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:11.5px;font-weight:650}
 .wk-pill.on{background:var(--h-bg);color:var(--h-fg);border-color:var(--h-border)}
 
 /* Activity */
-.activity{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.activity{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)}
 .activity:last-child{border:0}
-.activity-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;flex:none}
-.activity-main{min-width:0;flex:1;font-size:12.5px}
-.activity-main small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.activity-icon{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;flex:none;font-size:13px}
+.activity-main{min-width:0;flex:1;font-size:12px}
+.activity-main small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
 
 /* Modal */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:30;display:grid;place-items:center;padding:16px;overflow-y:auto}
-.modal{width:min(100%,450px);background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 20px 45px rgba(0,0,0,0.35);max-height:85vh;overflow-y:auto}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:30;display:grid;place-items:center;padding:14px;overflow-y:auto}
+.modal{width:min(100%,430px);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 20px 45px rgba(0,0,0,0.35);max-height:85vh;overflow-y:auto}
 
 /* Login */
-.loginwrap{position:fixed;inset:0;background:var(--bg);z-index:40;display:grid;place-items:center;padding:20px}
-.loginbox{width:min(100%,390px);background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:26px;text-align:center;box-shadow:var(--shadow)}
-.googlebtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2);color:var(--text);font-weight:700}
-.googlebtn img{width:20px;height:20px}
+.loginwrap{position:fixed;inset:0;background:var(--bg);z-index:40;display:grid;place-items:center;padding:18px}
+.loginbox{width:min(100%,370px);background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.googlebtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);font-weight:700}
+.googlebtn img{width:19px;height:19px}
 
-/* Telegram & Footer */
-.telegram-link{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:14px;background:#229ed9;color:#fff;text-decoration:none;font-size:13.5px;font-weight:750}
-.telegram-link svg{width:20px;height:20px;flex:none}
-.footer-tagline{text-align:center;padding:10px 10px 2px;font-size:13.5px;font-style:italic;font-weight:700;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:8px}
-.credit{text-align:center;padding:10px 10px 8px}
-.credit-box{display:inline-block;padding:10px 22px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
-.credit-label{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.credit-name{font:italic 800 17px Georgia,serif;color:var(--accent);margin-top:2px}
-
-@media(max-width:360px){
-  .hero-grid{grid-template-columns:1fr;text-align:center}
-  .stats4{grid-template-columns:repeat(2,1fr)}
-  .countdown-big-text{font-size:18.5px}
+/* Telegram & Bottom Mint Wave Footer */
+.telegram-link{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:11px;border-radius:13px;background:#229ed9;color:#fff;text-decoration:none;font-size:13px;font-weight:750}
+.telegram-link svg{width:18px;height:18px;flex:none}
+.footer-wave-wrap{
+  position:relative;isolation:isolate;margin:6px -12px -28px;padding:14px 12px 26px;overflow:hidden;
 }
+.footer-wave-wrap:before{
+  content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:130px;
+  background:
+    radial-gradient(ellipse 43% 90% at 0% 100%,rgba(142,241,201,.9) 0 54%,transparent 56%),
+    radial-gradient(ellipse 43% 90% at 100% 100%,rgba(142,241,201,.9) 0 54%,transparent 56%),
+    linear-gradient(to bottom,transparent 35%,rgba(218,255,239,.82) 36% 100%);
+}
+[data-theme="dark"] .footer-wave-wrap:before{
+  background:
+    radial-gradient(ellipse 43% 90% at 0% 100%,rgba(20,83,63,.9) 0 54%,transparent 56%),
+    radial-gradient(ellipse 43% 90% at 100% 100%,rgba(20,83,63,.9) 0 54%,transparent 56%),
+    linear-gradient(to bottom,transparent 35%,rgba(14,53,43,.8) 36% 100%);
+}
+.footer{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  color:#34518e;font-family:Georgia,serif;font-style:italic;font-size:13.5px;font-weight:700;
+  margin-bottom:10px;
+}
+[data-theme="dark"] .footer{color:#c0d0ff}
+.cap-icon{font-family:Arial,sans-serif;font-style:normal;font-size:18px;color:#2d438b}
+[data-theme="dark"] .cap-icon{color:#c0d0ff}
+.credit{text-align:center}
+.credit-box{display:inline-block;padding:8px 20px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.credit-label{font-size:9.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.credit-name{font:italic 800 15.5px Georgia,serif;color:var(--accent);margin-top:2px}
 </style>
 </head>
 <body>
 
-<!-- Multi-Layer Organic Top Wave Shapes Behind Header, Buttons & Class Attendance Title -->
-<svg class="top-organic-shapes" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
-  <defs>
-    <linearGradient id="topMintRibbon" x1="0%" y1="0%" x2="100%" y2="85%">
-      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#ccfbf1" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.95"/>
-    </linearGradient>
-    <linearGradient id="topRightBlob" x1="20%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.65"/>
-      <stop offset="65%" stop-color="#99f6e4" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.85"/>
-    </linearGradient>
-  </defs>
-  <!-- Outer Soft Blue-Mint Sweep -->
-  <path fill="url(#topMintRibbon)" d="M0,0 L600,0 L600,255 C490,235 415,175 295,188 C185,200 95,245 0,220 Z"/>
-  <!-- Flowing Organic Shape Behind Dark Mode, Settings, Profile & Class Attendance -->
-  <path fill="url(#topRightBlob)" d="M235,0 L600,0 L600,205 C530,225 455,155 375,148 C295,142 230,185 130,175 C65,168 25,145 0,130 L0,60 C75,85 165,45 235,0 Z"/>
-  <!-- Subtle White/Light Wave Highlight Under Header Buttons -->
-  <path fill="#ffffff" fill-opacity="0.48" d="M290,72 C375,42 485,38 600,78 L600,135 C495,95 385,95 280,122 C185,146 95,138 0,108 L0,78 C95,105 195,105 290,72 Z"/>
-</svg>
-
 <!-- Login Screen -->
 <div id="login" class="loginwrap">
   <div class="loginbox">
-    <div class="app-icon" style="width:56px;height:56px;margin:0 auto 14px">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    </div>
-    <h1 style="font-size:22px;margin:0;color:var(--navy)">Class Attendance</h1>
-    <p class="note" style="margin:8px 0 20px">আপনার উপস্থিতির তথ্য ক্লাউডে সংরক্ষণ ও সব ডিভাইসে সিঙ্ক করতে Google দিয়ে লগইন করুন।</p>
+    <div class="app-icon" style="width:52px;height:52px;margin:0 auto 12px">✓</div>
+    <h1 style="font-size:20px;margin:0;color:var(--navy)">Class Attendance</h1>
+    <p class="note" style="margin:7px 0 18px">আপনার উপস্থিতির তথ্য ক্লাউডে সংরক্ষণ ও সব ডিভাইসে সিঙ্ক করতে Google দিয়ে লগইন করুন।</p>
     <button id="googleLogin" class="googlebtn"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""> Google দিয়ে লগইন করুন</button>
-    <div id="loginMsg" class="note" style="margin-top:10px"></div>
+    <div id="loginMsg" class="note" style="margin-top:9px"></div>
   </div>
 </div>
 
-<!-- Top Header -->
-<header class="topbar">
+<!-- Top Organic Wave Header -->
+<header class="top-scene">
   <div class="brand">
-    <div class="app-icon">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    </div>
-    <div class="brand-text">
+    <div class="app-icon" aria-label="Class Attendance">✓</div>
+    <div class="brand-copy">
       <h1>Class<br>Attendance</h1>
-      <span id="syncStatus" class="sync-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="#16a34a"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><polyline points="9.5 13.5 11.5 15.5 15.5 11.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span id="syncText">ক্লাউড সিঙ্ক চালু</span>
-      </span>
+      <div class="sync-pill">☁ <span id="syncText">ক্লাউড সিঙ্ক চালু</span></div>
       <p>ব্যক্তিগত ক্লাসের উপস্থিতির হিসাব</p>
     </div>
   </div>
-  <div class="actions">
-    <button id="themeToggle" class="icon-btn" title="থিম পরিবর্তন করুন" aria-label="থিম পরিবর্তন">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#facc15"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <button id="settingsBtn" class="icon-btn" title="সেটিংস" aria-label="সেটিংস">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-    </button>
-    <button id="logout" class="avatar-btn hide" title="লগআউট">
-      <img id="avatar" class="hide" alt="">
-      <span id="avatarFallback" class="avatar-fallback">T</span>
+  <div class="header-actions">
+    <button class="icon-btn" id="themeToggle" title="থিম পরিবর্তন" aria-label="থিম পরিবর্তন">☾</button>
+    <button class="icon-btn" id="settingsBtn" title="সেটিংস" aria-label="সেটিংস">⚙</button>
+    <button class="profile hide" id="logout" title="লগআউট">
+      <img id="avatar" class="avatar-img hide" alt="">
+      <span id="avatarFallback" class="avatar">T</span>
       <span id="userName">Taif</span>
     </button>
   </div>
@@ -331,45 +402,14 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
   <!-- Dynamic Exam Section -->
   <div id="examDynamicBody"></div>
 
-  <!-- Today's Class Routine + Flowing Double-Layer Wave Shape Underneath -->
-  <div class="routine-wave-band">
-    <svg class="routine-bottom-shapes" viewBox="0 0 600 280" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="bottomMintWave1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.72"/>
-          <stop offset="50%" stop-color="#d1fae5" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#99f6e4" stop-opacity="0.78"/>
-        </linearGradient>
-        <linearGradient id="bottomMintWave2" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.52"/>
-          <stop offset="60%" stop-color="#bbf7d0" stop-opacity="0.65"/>
-          <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.45"/>
-        </linearGradient>
-      </defs>
-      <!-- Upper Mint Wave Sweeping Around Routine Card -->
-      <path fill="url(#bottomMintWave1)" d="M0,120 C120,175 260,195 410,165 C500,148 560,120 600,105 L600,280 L0,280 Z"/>
-      <!-- Secondary Ribbon Wave Behind "Study Smart • Be Successful" -->
-      <path fill="url(#bottomMintWave2)" d="M0,178 C155,140 285,225 445,195 C515,182 565,160 600,150 L600,265 C480,235 330,270 185,248 C95,235 35,245 0,255 Z"/>
-    </svg>
-
-    <section class="card" id="routineCard" style="margin-bottom:10px">
-      <div class="card-head">
-        <div class="card-title-row">
-          <div class="cal-icon-box">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/><circle cx="8" cy="18" r="1" fill="currentColor"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
-          </div>
-          <b id="routineTitle">আজকের রুটিন (বৃহস্পতিবার)</b>
-        </div>
-        <button class="pill-btn" id="fullRoutineBtn">পূর্ণ রুটিন →</button>
-      </div>
-      <div id="todayRoutineBox"></div>
-    </section>
-
-    <div class="footer-tagline">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="#1e3a8a"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 14.27L5 13.45V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.55l-7 3.82z"/></svg>
-      <span>Study Smart &nbsp;•&nbsp; Be Successful</span>
+  <!-- Today's Class Routine Card -->
+  <section class="card routine" id="routineCard">
+    <div class="section-head">
+      <div class="section-title">▣ &nbsp;<span id="routineTitle">আজকের রুটিন (বৃহস্পতিবার)</span></div>
+      <button class="soft-button" id="fullRoutineBtn">পূর্ণ রুটিন →</button>
     </div>
-  </div>
+    <div id="todayRoutineBox"></div>
+  </section>
 
   <!-- Hero Attendance Summary Card -->
   <section class="hero" id="heroCard">
@@ -403,7 +443,7 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
   <section class="card">
     <div class="card-head">
       <b>আজকের উপস্থিতি (<span id="todayStr"></span>)</b>
-      <button id="todayNoteBtn" class="pill-btn">📝 নোট লিখুন</button>
+      <button id="todayNoteBtn" class="soft-button">📝 নোট লিখুন</button>
     </div>
     <div class="quick-row">
       <button class="qbtn" id="qP" data-val="P">✓ উপস্থিত</button>
@@ -429,14 +469,14 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
       <span><i class="dot" style="background:var(--h-dot)"></i>বন্ধ</span>
       <span>📌 নোট যুক্ত</span>
     </div>
-    <p class="note" style="margin-top:8px">ট্যাপ: ফাঁকা → উপস্থিত → অনুপস্থিত → বন্ধ → ফাঁকা। নোট লিখতে তারিখে চেপে ধরুন।</p>
+    <p class="note" style="margin-top:7px">ট্যাপ: ফাঁকা → উপস্থিত → অনুপস্থিত → বন্ধ → ফাঁকা। নোট লিখতে তারিখে চেপে ধরুন।</p>
   </section>
 
   <!-- Multi-Month Report & Export -->
   <section class="card" id="reportCard">
     <div class="card-head">
       <b>একাধিক মাসের রিপোর্ট</b>
-      <button id="downloadReportBtn" class="btn primary" style="padding:6px 12px;font-size:11.5px;border-radius:99px">📥 রিপোর্ট ছবি (PNG)</button>
+      <button id="downloadReportBtn" class="btn primary" style="padding:5px 11px;font-size:11px;border-radius:99px">📥 রিপোর্ট ছবি (PNG)</button>
     </div>
     <div class="range">
       <div><label>শুরুর মাস</label><input type="month" id="from"></div>
@@ -460,26 +500,30 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
   <!-- Help & Telegram -->
   <section class="card">
     <b>সাহায্য ও যোগাযোগ</b>
-    <p class="note" style="margin:6px 0 11px">কোনো সমস্যা বা পরামর্শের জন্য সরাসরি যোগাযোগ করুন</p>
+    <p class="note" style="margin:5px 0 9px">কোনো সমস্যা বা পরামর্শের জন্য সরাসরি যোগাযোগ করুন</p>
     <a class="telegram-link" href="https://t.me/TaeefAhmed_bot" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 3.2 18.7 20c-.25 1.18-.94 1.47-1.9.92l-5.25-3.87-2.53 2.44c-.28.28-.52.52-1.07.52l.38-5.35 9.73-8.79c.42-.38-.09-.59-.65-.21L5.38 13.2.2 11.58c-1.13-.35-1.15-1.13.24-1.69L20.7 2.02c.94-.34 1.76.23 1.3 1.18Z"/></svg>
       <span>Telegram-এ যোগাযোগ করুন</span>
     </a>
   </section>
 
-  <footer class="credit">
-    <div class="credit-box">
-      <div class="credit-label">Developed by</div>
-      <div class="credit-name">Taif Ahmed</div>
+  <!-- Bottom Mint Wave Footer (At Very End of Page) -->
+  <div class="footer-wave-wrap">
+    <footer class="footer"><span class="cap-icon">🎓</span><span>Study Smart • Be Successful</span></footer>
+    <div class="credit">
+      <div class="credit-box">
+        <div class="credit-label">Developed by</div>
+        <div class="credit-name">Taif Ahmed</div>
+      </div>
     </div>
-  </footer>
+  </div>
 </main>
 
 <!-- Full Exam Routine Modal -->
 <div id="fullExamModal" class="modal-bg hide">
   <div class="modal">
-    <div class="card-head"><b>প্রথম ইনকোর্স পরীক্ষা-২০২৬ (পূর্ণ রুটিন)</b><button id="closeFullExam" class="btn" style="padding:4px 10px">✕</button></div>
-    <p class="note" style="margin-bottom:10px">অর্থনীতি বিভাগ • ঢাকা কলেজ • সময়: দুপুর ১:০০ • কক্ষ নং-৩৯</p>
+    <div class="card-head"><b>প্রথম ইনকোর্স পরীক্ষা-২০২৬ (পূর্ণ রুটিন)</b><button id="closeFullExam" class="btn" style="padding:4px 9px">✕</button></div>
+    <p class="note" style="margin-bottom:9px">অর্থনীতি বিভাগ • ঢাকা কলেজ • সময়: দুপুর ১:০০ • কক্ষ নং-৩৯</p>
     <div id="fullExamContainer"></div>
   </div>
 </div>
@@ -487,7 +531,7 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 <!-- Weekly Class Routine Modal -->
 <div id="weeklyRoutineModal" class="modal-bg hide">
   <div class="modal">
-    <div class="card-head"><b>সাপ্তাহিক ক্লাস রুটিন</b><button id="closeWeeklyRoutine" class="btn" style="padding:4px 10px">✕</button></div>
+    <div class="card-head"><b>সাপ্তাহিক ক্লাস রুটিন</b><button id="closeWeeklyRoutine" class="btn" style="padding:4px 9px">✕</button></div>
     <div id="weeklyRoutineContainer"></div>
   </div>
 </div>
@@ -495,12 +539,12 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 <!-- Settings Modal -->
 <div id="settingsModal" class="modal-bg hide">
   <div class="modal">
-    <div class="card-head"><b>অ্যাপ সেটিংস</b><button id="closeSettings" class="btn" style="padding:4px 10px">✕</button></div>
-    <div style="margin-bottom:12px">
+    <div class="card-head"><b>অ্যাপ সেটিংস</b><button id="closeSettings" class="btn" style="padding:4px 9px">✕</button></div>
+    <div style="margin-bottom:11px">
       <label>ন্যূনতম উপস্থিতির লক্ষ্যমাত্রা (%)</label>
       <input type="number" id="targetInput" min="1" max="100" value="75">
     </div>
-    <div style="margin-bottom:12px">
+    <div style="margin-bottom:11px">
       <label>সাপ্তাহিক ছুটির দিন (স্বয়ংক্রিয়ভাবে 'বন্ধ' দেখাবে)</label>
       <div class="wk-pills" id="weekendPills">
         <button type="button" class="wk-pill" data-day="0">রবি</button>
@@ -512,7 +556,7 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
         <button type="button" class="wk-pill" data-day="6">শনি</button>
       </div>
     </div>
-    <div style="margin-bottom:14px">
+    <div style="margin-bottom:13px">
       <label>দৈনিক রিমাইন্ডার সময় (অ্যাপ খোলা থাকলে বা ব্রাউজার সাপোর্টে)</label>
       <div style="display:flex;gap:8px">
         <input type="time" id="reminderTime" value="20:00">
@@ -527,10 +571,10 @@ input[type="month"],input[type="number"],input[type="time"],input[type="text"]{w
 <!-- Day Note Modal -->
 <div id="noteModal" class="modal-bg hide">
   <div class="modal">
-    <div class="card-head"><b id="noteModalTitle">তারিখের নোট</b><button id="closeNoteModal" class="btn" style="padding:4px 10px">✕</button></div>
+    <div class="card-head"><b id="noteModalTitle">তারিখের নোট</b><button id="closeNoteModal" class="btn" style="padding:4px 9px">✕</button></div>
     <p class="note">ক্লাস, পরীক্ষা বা অনুপস্থিতির কারণ লিখে রাখুন:</p>
     <input type="text" id="noteInput" placeholder="যেমন: অসুস্থতার কারণে অনুপস্থিত / মিডটার্ম পরীক্ষা" maxlength="120">
-    <div style="display:flex;gap:8px;margin-top:12px">
+    <div style="display:flex;gap:8px;margin-top:11px">
       <button id="deleteNoteBtn" class="btn" style="flex:1">মুছে ফেলুন</button>
       <button id="saveNoteBtn" class="btn primary" style="flex:2">নোট সেভ করুন</button>
     </div>
@@ -578,10 +622,7 @@ const key=(y,m)=>`${y}-${pad(m+1)}`;
 const mi=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
 const bnDigits=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 
-const calSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/><circle cx="8" cy="18" r="1" fill="currentColor"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>`;
-const clockSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
-
-/* Economics 1st Incourse Exam 2026 Schedule (Switches automatically after 2:30 PM on exam day) */
+/* Economics 1st Incourse Exam 2026 Schedule (Auto-expires after 2:30 PM on each exam day) */
 const examSchedule = [
   {
     dateLabel: "০২-১২-২০২৬ • বুধবার",
@@ -619,9 +660,7 @@ function formatCountdownTwoLines(ms) {
   const hrs = Math.floor((totalSecs % 86400) / 3600);
   const mins = Math.floor((totalSecs % 3600) / 60);
   const secs = totalSecs % 60;
-  const line1 = `${bnDigits(pad(days))} দিন ${bnDigits(hrs)} ঘণ্টা`;
-  const line2 = `${bnDigits(mins)} মিনিট ${bnDigits(secs)} সেকেন্ড বাকি`;
-  return `${line1}<br>${line2}`;
+  return `${bnDigits(pad(days))} দিন ${bnDigits(hrs)} ঘণ্টা<br>${bnDigits(mins)} মিনিট ${bnDigits(secs)} সেকেন্ড বাকি`;
 }
 
 function formatShortDHM(ms) {
@@ -658,60 +697,44 @@ function renderExamCountdown() {
     : formatCountdownTwoLines(startMs - now);
 
   let html = `
-    <section class="exam-header-card">
-      <div class="card-head" style="margin-bottom:6px">
-        <div class="card-title-row">
-          <div class="cal-icon-box">${calSvg}</div>
-          <b style="font-size:16.5px;line-height:1.25">প্রথম ইনকোর্স<br>পরীক্ষা-২০২৬</b>
+    <section class="card exam-overview">
+      <div class="overview-head">
+        <div class="overview-title">
+          <svg class="calendar-small" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="8" y="13" width="48" height="45" rx="9" fill="#f5f7ff" stroke="#3546a7" stroke-width="3"/>
+            <path d="M8 24h48" stroke="#3546a7" stroke-width="7"/>
+            <path d="M20 7v13M44 7v13" stroke="#252f83" stroke-width="7" stroke-linecap="round"/>
+            <g fill="#4657c4"><circle cx="21" cy="34" r="4"/><circle cx="33" cy="34" r="4"/><circle cx="45" cy="34" r="4"/><circle cx="21" cy="46" r="4"/><circle cx="33" cy="46" r="4"/><circle cx="45" cy="46" r="4"/></g>
+          </svg>
+          <span>প্রথম ইনকোর্স<br>পরীক্ষা-২০২৬</span>
         </div>
-        <span class="exam-rem-pill">বাকি ${bnDigits(activeExams.length)}টি পরীক্ষা</span>
+        <span class="exam-total">বাকি ${bnDigits(activeExams.length)}টি পরীক্ষা</span>
       </div>
-      <p class="note" style="margin:4px 0 0">অর্থনীতি বিভাগ &nbsp;•&nbsp; ঢাকা কলেজ &nbsp;•&nbsp; সময়: দুপুর ১:০০ থেকে শুরু &nbsp;•&nbsp; কক্ষ নং-৩৯</p>
+      <p class="overview-meta">অর্থনীতি বিভাগ &nbsp;•&nbsp; ঢাকা কলেজ &nbsp;•&nbsp; সময়: দুপুর ১:০০ থেকে শুরু &nbsp;•&nbsp; কক্ষ নং-৩৯</p>
     </section>
 
-    <section class="next-exam-featured">
-      <div class="floating-top-pill">★ ${badgeText}</div>
-      <div class="countdown-hero-row">
-        <div class="sparkle-orb-wrap" aria-hidden="true">
-          <svg width="62" height="62" viewBox="0 0 64 64">
-            <defs>
-              <radialGradient id="orbGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#34d399"/>
-                <stop offset="100%" stop-color="#059669"/>
-              </radialGradient>
-            </defs>
-            <line x1="9" y1="15" x2="14" y2="19" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="55" y1="15" x2="50" y2="19" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="16" y1="8" x2="19" y2="13" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="48" y1="8" x2="45" y2="13" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="32" cy="34" r="24" fill="url(#orbGrad)"/>
-            <rect x="20" y="22" width="24" height="23" rx="4.5" fill="#ffffff"/>
-            <path d="M20 26.5C20 24 22 22 24.5 22h15C42 22 44 24 44 26.5V29H20v-2.5z" fill="#0d9488"/>
-            <circle cx="25.5" cy="33.5" r="1.6" fill="#64748b"/>
-            <circle cx="32" cy="33.5" r="1.6" fill="#64748b"/>
-            <circle cx="38.5" cy="33.5" r="1.6" fill="#64748b"/>
-            <circle cx="25.5" cy="39" r="1.6" fill="#64748b"/>
-            <circle cx="32" cy="39" r="1.6" fill="#16a34a"/>
-            <circle cx="38.5" cy="39" r="1.6" fill="#64748b"/>
+    <section class="next-exam">
+      <div class="next-label"><span class="star">★</span><span>${badgeText}</span></div>
+      <div class="countdown-row">
+        <div class="calendar-emblem">
+          <svg class="calendar-large" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="19" y="24" width="62" height="60" rx="11" fill="#f5f7ff" stroke="#26368e" stroke-width="4"/>
+            <path d="M19 39h62" stroke="#26368e" stroke-width="9"/>
+            <path d="M34 15v20M66 15v20" stroke="#202d7c" stroke-width="8" stroke-linecap="round"/>
+            <g fill="#079d71"><circle cx="34" cy="53" r="5"/><circle cx="50" cy="53" r="5"/><circle cx="66" cy="53" r="5"/><circle cx="34" cy="69" r="5"/><circle cx="50" cy="69" r="5"/><circle cx="66" cy="69" r="5"/></g>
           </svg>
         </div>
-        <div class="countdown-big-text">${bigTimerHtml}</div>
+        <div class="countdown">${bigTimerHtml}</div>
       </div>
-
-      <div class="exam-date-white-box">
-        <strong>${badgeText}: ${nextEx.dateLabel}</strong>
-        <span>${clockSvg} সময়: দুপুর ১:০০</span>
-      </div>
-
-      <div>
+      <div class="next-date">${badgeText}: ${nextEx.dateLabel}<br><span class="next-time">◷ &nbsp;সময়: দুপুর ১:০০</span></div>
+      <div class="subject-list">
         ${nextEx.papers.map(p => `
-          <div class="exam-paper-pill">
-            <div class="paper-left">
-              <span class="green-dot"></span>
-              <span class="paper-code">${p.code}</span>
-              <span class="paper-title">– ${p.title}</span>
-            </div>
-            <span class="chev">›</span>
+          <div class="subject-item">
+            <span class="subject-dot"></span>
+            <span class="subject-code">${p.code}</span>
+            <span>–</span>
+            <span class="subject-name">${p.title}</span>
+            <span class="subject-arrow">›</span>
           </div>
         `).join('')}
       </div>
@@ -724,22 +747,17 @@ function renderExamCountdown() {
     const shortLeft = formatShortDHM(diffMs);
     const paperNames = nextAfter.papers.map(p => `${p.code} (${p.title})`).join(' ও ');
     html += `
-      <section class="card">
-        <div class="card-head">
-          <div class="card-title-row">
-            <div class="cal-icon-box" style="border-radius:50%;background:#1e3a8a;color:#fff">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <b>পরবর্তী পরীক্ষাসমূহ:</b>
-          </div>
-          <button type="button" class="pill-btn" id="openFullExamBtn">সব দেখুন →</button>
+      <section class="card upcoming">
+        <div class="section-head">
+          <div class="section-title"><span class="check-badge">✓</span>পরবর্তী পরীক্ষাসমূহ:</div>
+          <button type="button" class="soft-button" id="openFullExamBtn">সব দেখুন →</button>
         </div>
-        <div class="upcoming-row">
+        <div class="upcoming-body">
           <div class="upcoming-left">
-            <strong>${nextAfter.dateLabel}</strong>
-            <span>${paperNames}</span>
+            <div class="upcoming-date">${nextAfter.dateLabel}</div>
+            <div class="upcoming-sub">${paperNames}</div>
           </div>
-          <span class="amber-time-pill">⏳ ${shortLeft}</span>
+          <div class="remaining">⌛ ${shortLeft}</div>
         </div>
       </section>
     `;
@@ -756,12 +774,12 @@ function openFullExamModal() {
   box.innerHTML = examSchedule.map(ex => {
     const done = now >= new Date(ex.switchAfterTime).getTime();
     return `
-      <div class="routine-row" style="flex-direction:column;align-items:stretch;gap:6px;opacity:${done?'0.55':'1'}">
+      <div class="routine-row" style="flex-direction:column;align-items:stretch;gap:5px;opacity:${done?'0.55':'1'}">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong style="font-size:13.5px;color:var(--navy)">${ex.dateLabel}</strong>
-          <span class="time-chip" style="font-size:10.5px">${done ? '✓ সম্পন্ন' : 'দুপুর ১:০০'}</span>
+          <strong style="font-size:13px;color:var(--navy)">${ex.dateLabel}</strong>
+          <span class="time-pill" style="font-size:10.5px">${done ? '✓ সম্পন্ন' : 'দুপুর ১:০০'}</span>
         </div>
-        ${ex.papers.map(p => `<div class="routine-sub" style="font-size:12.5px"><b style="color:var(--accent)">${p.code}</b> — ${p.title}</div>`).join('')}
+        ${ex.papers.map(p => `<div class="teacher" style="font-size:12px"><b style="color:var(--accent)">${p.code}</b> — ${p.title}</div>`).join('')}
       </div>
     `;
   }).join('');
@@ -804,10 +822,8 @@ const dayNamesBN = ["রবিবার", "সোমবার", "মঙ্গল
 /* Theme Management */
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme',t);
-  $('themeToggle').innerHTML = t==='dark'
-    ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
-    : `<svg width="18" height="18" viewBox="0 0 24 24" fill="#facc15"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
-  $('metaTheme').setAttribute('content',t==='dark'?'#090e17':'#e6f5f2');
+  $('themeToggle').textContent = t==='dark'?'☀':'☾';
+  $('metaTheme').setAttribute('content',t==='dark'?'#0d1729':'#e7f1ff');
   localStorage.setItem(K_THEME,t);
 }
 applyTheme(localStorage.getItem(K_THEME)||'light');
@@ -945,11 +961,10 @@ function renderRoutine(){
       const row = document.createElement('div');
       row.className = 'routine-row';
       row.innerHTML = `
-        <span class="time-chip">${clockSvg} ${cl.time}</span>
-        <span class="routine-dot"></span>
-        <div class="routine-info-col">
-          <div class="routine-subj">${bnDigits(index + 1)}. ${cl.name}</div>
-          <div class="routine-sub">${cl.info}</div>
+        <div class="time-pill">◷ &nbsp;${cl.time}</div>
+        <div class="routine-info">
+          <div class="course">${bnDigits(index + 1)}. ${cl.name}</div>
+          <div class="teacher">${cl.info}</div>
         </div>
       `;
       tBox.append(row);
@@ -977,11 +992,10 @@ function renderRoutine(){
         const item = document.createElement('div');
         item.className = 'routine-row';
         item.innerHTML = `
-          <span class="time-chip" style="font-size:11px">${clockSvg} ${cl.time}</span>
-          <span class="routine-dot"></span>
-          <div class="routine-info-col">
-            <div class="routine-subj" style="font-size:13px">${bnDigits(idx+1)}. ${cl.name}</div>
-            <div class="routine-sub" style="font-size:11px">${cl.info}</div>
+          <div class="time-pill">◷ &nbsp;${cl.time}</div>
+          <div class="routine-info">
+            <div class="course">${bnDigits(idx+1)}. ${cl.name}</div>
+            <div class="teacher">${cl.info}</div>
           </div>
         `;
         daySec.append(item);
